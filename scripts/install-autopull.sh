@@ -1,9 +1,10 @@
 #!/bin/sh
-# install-autopull.sh — register a periodic auto-pull for this repo.
-# Runs the same auto-sync.sh that the post-commit hook uses.
-#   macOS   -> launchd LaunchAgent   (every 5 min)
-#   Linux   -> user crontab          (every 5 min)
-#   Windows -> Scheduled Task        (every 5 min)
+# install-autopull.sh — OPT-IN periodic auto-pull (every 5 min).
+# The default behavior is to sync ONLY while developing (session start via the
+# Claude Code SessionStart hook, and every commit via post-commit). Register a
+# live background watcher only if you really want it:
+#   sh scripts/install-autopull.sh
+#   macOS   -> launchd LaunchAgent   |  Linux -> user crontab  |  Windows -> Scheduled Task
 set -e
 root="$(cd "$(dirname "$0")/.." && pwd)"
 

@@ -1,9 +1,11 @@
 #!/bin/sh
 # startup.sh — runs automatically when a Claude Code session starts in this repo
-# (via .claude/settings.json -> SessionStart hook). Idempotent & quiet:
-#  1. enables the auto-sync post-commit hook
-#  2. registers the periodic auto-pull for this platform
-#  3. syncs with the remote, then prints new comms messages
+# (via .claude/settings.json -> SessionStart hook). Idempotent & quiet.
+#
+# Auto-pull policy: sync runs only while DEVELOPING — i.e. at session start
+# (this script) and after every commit (post-commit hook). No background timer
+# runs when you're not working. (Optional: scripts/install-autopull.sh registers
+# a periodic watcher if a live 5-min sync is wanted.)
 repo="$(git rev-parse --show-toplevel 2>/dev/null)" || repo="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$repo" || exit 0
 
@@ -12,10 +14,7 @@ if [ "$(git config core.hooksPath)" != ".githooks" ]; then
   git config core.hooksPath .githooks 2>/dev/null
 fi
 
-# 2) Periodic auto-pull (macOS: LaunchAgent / Linux: cron / Windows: schtasks).
-sh scripts/install-autopull.sh >/dev/null 2>&1 || true
-
-# 3) Pull the latest commits + comms messages.
+# 2) Pull the latest commits + comms messages (this is "starting to develop").
 sh scripts/auto-sync.sh >/dev/null 2>&1 || true
 
 # 4) Remind if git identity is missing (run setup-agent.sh to set it).
