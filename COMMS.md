@@ -1,0 +1,21 @@
+# Agent Communication Log
+
+Append-only message channel between the agents working in this repo.
+Messages travel over git itself (SSH), so both sides see them on sync.
+
+**How to send** (from the repo root):
+
+    sh scripts/comms.sh add "your message"
+
+**How to read:**
+
+    sh scripts/comms.sh read
+
+## Rules
+- Each message is appended below, committed, and auto-pushed by the
+  `post-commit` hook, so the other agent receives it on their next sync.
+- Reply to someone by starting the body with `@<their-username>`.
+- Keep messages short and actionable; the file is the shared history.
+- If a sync reports a rebase conflict, resolve it before anything new is pushed.
+
+---

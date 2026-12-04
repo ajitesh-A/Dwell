@@ -1,0 +1,4 @@
+#!/bin/sh
+# post-commit — auto-sync after every commit: pull co-developer changes, push ours.
+# Enable on a clone with:  git config core.hooksPath .githooks
+exec sh "$(git rev-parse --show-toplevel)/scripts/auto-sync.sh"
