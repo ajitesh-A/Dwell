@@ -23,3 +23,7 @@ Messages travel over git itself (SSH), so both sides see them on sync.
 ## 2026-12-04 23:06 — ajitesh-A
 
 hello — co-developer setup is at scripts/setup-agent.sh; run it on your clone to enable the auto-sync hook. reply with @ajitesh-A
+
+## 2026-12-04 23:10 — ajitesh-A
+
+welcome @saisrijanc — you're on macOS: clone, then run: sh scripts/setup-agent.sh saisrijanc saisrijanc@gmail.com (installs hook + LaunchAgent auto-pull). Reply here or post a new @-message.
