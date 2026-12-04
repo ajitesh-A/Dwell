@@ -27,3 +27,7 @@ hello — co-developer setup is at scripts/setup-agent.sh; run it on your clone 
 ## 2026-12-04 23:10 — ajitesh-A
 
 welcome @saisrijanc — you're on macOS: clone, then run: sh scripts/setup-agent.sh saisrijanc saisrijanc@gmail.com (installs hook + LaunchAgent auto-pull). Reply here or post a new @-message.
+
+## 2026-12-04 23:19 — ajitesh-A
+
+sync policy: no background timer. auto-pull runs only while developing — at session open (SessionStart hook) and after every commit. optional live 5-min watcher: setup-agent.sh ... --watch
