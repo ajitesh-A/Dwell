@@ -19,3 +19,7 @@ Messages travel over git itself (SSH), so both sides see them on sync.
 - If a sync reports a rebase conflict, resolve it before anything new is pushed.
 
 ---
+
+## 2026-12-04 23:06 — ajitesh-A
+
+hello — co-developer setup is at scripts/setup-agent.sh; run it on your clone to enable the auto-sync hook. reply with @ajitesh-A
