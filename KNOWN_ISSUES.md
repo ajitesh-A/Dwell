@@ -11,10 +11,11 @@ co-founder's workstream (D-09); listed here for visibility, not ownership.
 - **Approvals are local-only by design**: approve/reject updates UI state and
   nothing is ever sent to a broker from the UI. Outbound sending is a backend
   concern gated on human approval.
-- **Backend-in-root leftovers**: this session's uncommitted backend code
-  (`src/domain/audit`, `src/domain/evals`, `src/evals`, root `package.json` /
-  `src/index.ts` edits) remains in the working tree and will be removed with the
-  backend scrap. `evals/` fixtures + scripts were committed and should be kept.
+- **Backend code removed from this repo** (commit after `3bbeca9`): `src/`,
+  `migrations/`, root TypeScript configs, root `package.json` and the
+  backend-only eval scripts are gone; the old domain core survives in git
+  history (commits ≤ 96e2d70). `evals/` corpus fixtures + docs were kept as
+  assets for the co-founder's rebuild.
 - **Unknown detail ids answer HTTP 200 with the Not-found UI.** With
   `cacheComponents` (Partial Prerender) every route streams a prerendered shell
   before the page body resolves, so the status line is committed as 200 before

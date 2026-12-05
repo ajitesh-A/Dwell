@@ -25,8 +25,8 @@ COMMS.md handoff message.
 - 📦 **Validation assets** — `evals/` corpus fixtures + labelling workflow docs
   committed; the co-founder was asked to keep these when rebuilding the backend.
 - 🗄️ **Backend** — being scrapped and rebuilt by the co-founder (not this
-  workstream). The old domain core from earlier commits remains in git history
-  only; the working-tree leftovers will be removed with the scrap.
+  workstream). All backend code has been removed from the working tree; the old
+  domain core remains in git history only. CI now runs the `web/` checks.
 
 ## What's next (frontend)
 1. Swap the fixture data module for the co-founder's backend once the DTO
