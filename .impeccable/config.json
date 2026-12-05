@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "web/src/app/globals.css"
+        ],
+        "createdAt": "2026-12-05T07:19:23.279Z",
+        "reason": "review: blockquote.clause is the semantic quotation rule (left border + surface tint, the GitHub/MDN quote convention) applied only to cited contract excerpts, not a decorative side tab on a card"
+      }
+    ]
+  }
+}

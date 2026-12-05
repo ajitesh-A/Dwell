@@ -1,0 +1,192 @@
+/* ————————————————————————————————————————————————
+   Editorial world — the landing surface only.
+   A freight ledger printed like a fashion quarterly:
+   warm paper, ink, hairlines, one plum accent.
+   ———————————————————————————————————————————————— */
+
+.ed {
+  --paper: #fbf9f6;
+  --paper-deep: #f3efe9;
+  --ink: #191612;
+  --ink-soft: rgba(25, 22, 18, 0.66);
+  --ink-faint: rgba(25, 22, 18, 0.6);
+  --grey-1: #efece7;
+  --grey-2: #e4e0d8;
+  --plum: #6a2153;
+  --plum-deep: #4e1638;
+  --rule: rgba(25, 22, 18, 0.16);
+  --rule-strong: rgba(25, 22, 18, 0.34);
+
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+  font-family: var(--font-spectral), Georgia, serif;
+}
+
+/* Browser chrome the page didn't draw still carries the design. */
+.ed ::selection {
+  background: color-mix(in srgb, var(--plum) 22%, var(--paper));
+  color: var(--ink);
+}
+.ed :focus-visible {
+  outline: 2px solid var(--plum);
+  outline-offset: 3px;
+}
+.ed input,
+.ed select,
+.ed textarea {
+  caret-color: var(--plum);
+}
+@media (pointer: fine) {
+  .ed ::-webkit-scrollbar {
+    width: 10px;
+  }
+  .ed ::-webkit-scrollbar-thumb {
+    background: var(--grey-2);
+    border: 3px solid var(--paper);
+    border-radius: 8px;
+  }
+  .ed ::-webkit-scrollbar-thumb:hover {
+    background: var(--ink-faint);
+  }
+}
+
+/* Type voices */
+.ed-display {
+  font-family: var(--font-bodoni), var(--font-spectral), serif;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+}
+.ed-display em {
+  font-style: italic;
+  font-weight: 460;
+}
+.ed-caps {
+  font-family: var(--font-archivo), ui-sans-serif, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.ed-figure {
+  font-family: var(--font-bodoni), serif;
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Hairline structure */
+.ed-rule {
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+.ed-frame {
+  border: 1px solid var(--rule);
+}
+
+/* Running heads live in margins; hairline-links for inline text.
+   Deliberately sets no color: call sites choose it, so utilities win. */
+.ed-link {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  padding-bottom: 2px;
+}
+.ed-link:hover,
+.ed-link:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Primary action: a plum plate, print-plain */
+.ed-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--plum);
+  color: var(--paper);
+  font-family: var(--font-archivo), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 1rem 1.6rem;
+  border: 1px solid var(--plum);
+  cursor: pointer;
+  transition: background 220ms ease, transform 220ms ease;
+}
+.ed-cta:hover:not(:disabled) {
+  background: var(--plum-deep);
+  transform: translateY(-1px);
+}
+.ed-cta:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Form fields on paper */
+.ed-field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  padding: 0.7rem 0;
+  font-family: var(--font-spectral), serif;
+  font-size: 1rem;
+  color: var(--ink);
+  transition: border-color 200ms ease;
+}
+.ed-field::placeholder {
+  color: var(--ink-faint);
+}
+.ed-field:focus {
+  border-bottom-color: var(--plum);
+}
+/* Keyboard focus keeps the editorial focus ring (see .ed :focus-visible). */
+
+/* Wire ticker along the hero's base */
+@keyframes ed-ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ed-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ed-ticker 60s linear infinite;
+}
+.ed-ticker:hover .ed-ticker-track {
+  animation-play-state: paused;
+}
+
+/* Editorial wordmark */
+.ed-mark {
+  font-family: var(--font-bodoni), serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Drop cap for the about spread */
+.ed-dropcap::first-letter {
+  font-family: var(--font-bodoni), serif;
+  font-weight: 600;
+  float: left;
+  font-size: 4.6em;
+  line-height: 0.78;
+  padding-right: 0.12em;
+  padding-top: 0.06em;
+  color: var(--plum);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-ticker-track {
+    animation: none;
+    transform: none;
+  }
+}

@@ -149,7 +149,7 @@ const clickLink = (label) =>
 
 // ---------- 1. Every route renders ----------
 const ROUTES = [
-  ["/", ["Turn driver dwell into recovered revenue", "Why claims get paid", "How it works"]],
+  ["/", ["accounted for.", "The practice", "Begin the pilot"]],
   ["/dashboard", ["Recovery overview", "Detected by broker", "Facilities with the most dwell", "Review Approvals", "View as table"]],
   ["/approvals", ["Approval queue", "Approve Claim"]],
   ["/approvals?tab=attention", ["Needs attention"]],

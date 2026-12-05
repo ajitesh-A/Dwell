@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T08:22:05.091Z",
+  "title": "Design System: Dwell Editorial",
+  "extensions": {
+    "colorMeta": {
+      "plum": {
+        "role": "primary",
+        "displayName": "Deep Plum",
+        "canonical": "#6a2153",
+        "tonalRamp": ["#180311", "#470034", "#6A2153", "#8E4274", "#B36396", "#D787B9", "#EAB8D6", "#FBE9F3"]
+      },
+      "plum-deep": {
+        "role": "primary",
+        "displayName": "Deep Plum Ink",
+        "canonical": "#4e1638",
+        "tonalRamp": ["#16050E", "#420C2E", "#642A4C", "#874A6C", "#AB6B8D", "#CF8EB0", "#E5BBD0", "#F9EAF1"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#fbf9f6",
+        "tonalRamp": ["#0C0B0A", "#262523", "#43423F", "#63615E", "#84827F", "#A6A5A2", "#CAC9C7", "#EFEEEE"]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Tonal Paper",
+        "canonical": "#f3efe9",
+        "tonalRamp": ["#0C0B09", "#272520", "#45413D", "#64615C", "#85827C", "#A8A49F", "#CBC9C5", "#EFEEED"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Printed Ink",
+        "canonical": "#191612",
+        "tonalRamp": ["#0C0B09", "#282420", "#45413D", "#64615C", "#86827C", "#A8A49F", "#CBC9C5", "#EFEEED"]
+      },
+      "grey-2": {
+        "role": "neutral",
+        "displayName": "Scrollbar Grey",
+        "canonical": "#e4e0d8",
+        "tonalRamp": ["#0C0B09", "#28251F", "#45423B", "#64615A", "#85827B", "#A8A59D", "#CBC9C4", "#EFEEED"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only; masked lines at clamp 2.9–7rem, tight 1.02 leading."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Mechanism and About headings at clamp 2–3.6rem; inquiry at 2.6–4.6rem."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Services-index row titles at clamp 1.65–3rem; voice pull-quotes run smaller and italic."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All prose in Spectral Light at 1.02–1.12rem and 40–64ch measure."
+      },
+      "label": {
+        "displayName": "Running label",
+        "purpose": "Archivo tracked caps at 11px / 0.22em for running heads, metadata, nav, and footer columns."
+      },
+      "action": {
+        "displayName": "Action label",
+        "purpose": "Archivo caps at 12px / 0.18em on the single plum primary plate."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Bodoni lining tabular numerals in plum for money, times, counts, and section numerals."
+      }
+    },
+    "shadows": [
+      {
+        "name": "manifest-lift",
+        "value": "0 40px 80px -50px rgba(25, 22, 18, 0.45)",
+        "purpose": "The hero manifest card only, separating the printed plate from the moving light-field."
+      },
+      {
+        "name": "ticker-scrim",
+        "value": "background: rgba(251, 249, 246, 0.7); backdrop-filter: blur(3px)",
+        "purpose": "The wire ticker's read surface over the hero canvas; the label cell stays solid paper."
+      }
+    ],
+    "motion": [
+      {
+        "name": "smooth-scroll",
+        "value": "Lenis lerp 0.11, wheelMultiplier 0.95; anchors offset -72px, duration 1.4s",
+        "purpose": "Momentum scrolling on the editorial surface only; skipped entirely under reduced motion."
+      },
+      {
+        "name": "ease-link",
+        "value": "280ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Hairline link underline grows from 0% to 100% width."
+      },
+      {
+        "name": "ease-cta",
+        "value": "220ms ease",
+        "purpose": "Primary plate darkens to plum-deep and lifts 1px on hover."
+      },
+      {
+        "name": "display-rise",
+        "value": "GSAP power4.out, 1.15s, stagger 0.09s, yPercent 118 to 0",
+        "purpose": "Hero headline lines rise out of their masks on entry."
+      },
+      {
+        "name": "reveal",
+        "value": "GSAP power3.out, 1.15s, y 40px (24px for clip), trigger top 82%",
+        "purpose": "Scroll-in reveal for editorial blocks; the clip variant uses inset(0% 0% 100% 0%)."
+      },
+      {
+        "name": "pinned-ledger",
+        "value": "ScrollTrigger pin, start top top, end +=75%, scrub 0.6",
+        "purpose": "Holds the 100svh ledger band while four figures count from zero to their fixture values."
+      },
+      {
+        "name": "route-draw",
+        "value": "ScrollTrigger scrub 0.8; stroke-dashoffset draw, stops back.out(2.2)",
+        "purpose": "The SVG route plate draws routes, then pops stops and fades labels."
+      },
+      {
+        "name": "plate-retire",
+        "value": "cursor lerp 0.16, velocity lerp 0.12, opacity 0.12; visibility hidden on pointerleave and scroll",
+        "purpose": "The services thumbnail follows the pointer and retires immediately when the pointer leaves or the page scrolls."
+      },
+      {
+        "name": "ticker",
+        "value": "60s linear infinite; paused on hover; animation none under reduced motion",
+        "purpose": "The wire marquee along the hero's bottom edge."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "pointer-fine", "value": "(pointer: fine)" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Plate",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single plum call to action; flat, square, Archivo caps at 12px.",
+      "html": "<a class='ds-cta' href='#inquiry'>Open the dashboard <span aria-hidden='true'>→</span></a>",
+      "css": ".ds-cta{display:inline-flex;align-items:center;gap:.6rem;background:#6a2153;color:#fbf9f6;font-family:Archivo,ui-sans-serif,sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:1rem 1.6rem;border:1px solid #6a2153;cursor:pointer;text-decoration:none;transition:background 220ms ease,transform 220ms ease}.ds-cta:hover{background:#4e1638;transform:translateY(-1px)}.ds-cta:focus-visible{outline:2px solid #6a2153;outline-offset:3px}.ds-cta:disabled{opacity:.5;cursor:not-allowed}"
+    },
+    {
+      "name": "Hairline Link",
+      "kind": "button",
+      "refersTo": "link-inline",
+      "description": "Inline editorial link whose 1px underline draws in on hover and focus.",
+      "html": "<a class='ds-link' href='#services'>Walk the dashboard →</a>",
+      "css": ".ds-link{color:#191612;text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0% 1px;background-position:0 100%;background-repeat:no-repeat;padding-bottom:2px;transition:background-size 280ms cubic-bezier(.22,1,.36,1)}.ds-link:hover,.ds-link:focus-visible{background-size:100% 1px}.ds-link:focus-visible{outline:2px solid #6a2153;outline-offset:3px}"
+    },
+    {
+      "name": "Editorial Masthead",
+      "kind": "nav",
+      "refersTo": "nav-masthead",
+      "description": "Transparent header: Bodoni wordmark with plum dot, Archivo section links, de-plummed dashboard action.",
+      "html": "<header class='ds-masthead'><a class='ds-mark' href='#'>Dwell<span>.</span></a><nav aria-label='Sections'><a href='#mechanism'>How it works</a><a href='#services'>Services</a><a href='#about'>About</a></nav><a class='ds-masthead-action' href='#'>Open dashboard</a></header>",
+      "css": ".ds-masthead{display:flex;align-items:baseline;justify-content:space-between;gap:2rem;padding:1.25rem 1.5rem;font-family:Spectral,Georgia,serif;color:#191612}.ds-mark{font-family:'Bodoni Moda',Georgia,serif;font-weight:600;font-size:1.5rem;letter-spacing:.01em;text-decoration:none;color:#191612}.ds-mark span{color:#6a2153}.ds-masthead nav{display:flex;gap:2rem}.ds-masthead nav a,.ds-masthead-action{font-family:Archivo,ui-sans-serif,sans-serif;font-size:.6875rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(25,22,18,.66);text-decoration:none;padding-bottom:2px;transition:color 200ms ease}.ds-masthead nav a:hover,.ds-masthead-action:hover{color:#191612}.ds-masthead-action{font-weight:600}.ds-masthead a:focus-visible{outline:2px solid #6a2153;outline-offset:3px}"
+    },
+    {
+      "name": "Paper Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Underline-only Spectral input with an Archivo caps label; plum caret and focus rule.",
+      "html": "<label class='ds-field-label' for='ds-email'>Work email</label><input class='ds-field' id='ds-email' type='email' placeholder='jordan@carrier.com'>",
+      "css": ".ds-field-label{display:block;font-family:Archivo,ui-sans-serif,sans-serif;font-size:.6875rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(25,22,18,.6)}.ds-field{display:block;width:100%;margin-top:.5rem;background:transparent;border:0;border-bottom:1px solid rgba(25,22,18,.34);padding:.7rem 0;font-family:Spectral,Georgia,serif;font-size:1rem;color:#191612;caret-color:#6a2153;transition:border-color 200ms ease}.ds-field::placeholder{color:rgba(25,22,18,.6)}.ds-field:focus{border-bottom-color:#6a2153}.ds-field:focus-visible{outline:2px solid #6a2153;outline-offset:3px}"
+    },
+    {
+      "name": "Manifest Card",
+      "kind": "card",
+      "refersTo": "card-manifest",
+      "description": "The hero's sample-claim plate: paper, hairline, cited clause, plum figure, human-approved status.",
+      "html": "<div class='ds-manifest'><div class='ds-row'><span class='ds-caps'>Sample claim</span><span class='ds-caps ds-faint'>RC-77412</span></div><hr class='ds-rule'><p class='ds-manifest-name'>Sycamore Distribution<span>Plainfield, IN — dock 14</span></p><dl class='ds-rows'><div><dt class='ds-caps ds-faint'>Arrived</dt><dd>09:42</dd></div><div><dt class='ds-caps ds-faint'>Released</dt><dd>16:00</dd></div><div><dt class='ds-caps ds-faint'>On site</dt><dd>6h 18m</dd></div><div><dt class='ds-caps ds-faint'>Free time</dt><dd>2h 00m</dd></div></dl><hr class='ds-rule'><div class='ds-total'><div><p class='ds-caps ds-faint'>Billable · $50/hr</p><p class='ds-clause'>“$50 per hour after two free hours, billed in tenths.” — p.2</p></div><p class='ds-figure'>$215.00</p></div><p class='ds-status ds-caps'>Awaiting a human · nothing sent</p></div>",
+      "css": ".ds-manifest{width:100%;max-width:21rem;background:rgba(251,249,246,.85);border:1px solid rgba(25,22,18,.16);padding:1.25rem;box-shadow:0 40px 80px -50px rgba(25,22,18,.45);backdrop-filter:blur(2px);font-family:Spectral,Georgia,serif;color:#191612}.ds-caps{font-family:Archivo,ui-sans-serif,sans-serif;font-size:.6875rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(25,22,18,.66)}.ds-faint{color:rgba(25,22,18,.6)}.ds-row{display:flex;align-items:baseline;justify-content:space-between}.ds-rule{border:0;border-top:1px solid rgba(25,22,18,.16);margin:1rem 0}.ds-manifest-name{margin:0;font-family:'Bodoni Moda',Georgia,serif;font-weight:500;font-size:1.15rem;line-height:1.3}.ds-manifest-name span{display:block;font-size:.95rem;font-style:italic;font-weight:400;color:rgba(25,22,18,.66)}.ds-rows{margin:1rem 0 0;display:grid;gap:.375rem;font-size:.83rem;color:rgba(25,22,18,.66)}.ds-rows div{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}.ds-rows dd{margin:0;font-family:'Bodoni Moda',Georgia,serif;font-variant-numeric:lining-nums tabular-nums;font-size:.85rem}.ds-total{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}.ds-clause{margin:.25rem 0 0;max-width:22ch;font-size:.78rem;font-style:italic;line-height:1.35;color:rgba(25,22,18,.66)}.ds-figure{margin:0;font-family:'Bodoni Moda',Georgia,serif;font-weight:500;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em;font-size:2rem;line-height:1;color:#6a2153}.ds-status{margin:1rem 0 0;border-top:1px solid rgba(25,22,18,.16);padding-top:.75rem;color:#6a2153}"
+    },
+    {
+      "name": "Running Head",
+      "kind": "custom",
+      "refersTo": "running-head",
+      "description": "The hairline section opener: numbered section name left, short qualifier right, both 11px Archivo caps.",
+      "html": "<div class='ds-running'><span>02 — Services</span><span>Four quiet instruments</span></div>",
+      "css": ".ds-running{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-bottom:1px solid rgba(25,22,18,.16);padding-bottom:1rem;font-family:Archivo,ui-sans-serif,sans-serif;font-size:.6875rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(25,22,18,.66)}.ds-running span:last-child{color:rgba(25,22,18,.6)}"
+    },
+    {
+      "name": "Display Heading",
+      "kind": "custom",
+      "refersTo": "display-heading",
+      "description": "Bodoni heading with one italic plum phrase carrying the emotional turn.",
+      "html": "<h2 class='ds-display'>The dock is where contracts <em>quietly expire</em>.</h2>",
+      "css": ".ds-display{margin:0;max-width:18ch;font-family:'Bodoni Moda',Spectral,Georgia,serif;font-weight:500;font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.02;letter-spacing:-.015em;color:#191612;text-wrap:balance}.ds-display em{font-style:italic;font-weight:460;color:#6a2153}"
+    },
+    {
+      "name": "Services Index Row",
+      "kind": "custom",
+      "refersTo": "service-row",
+      "description": "Signature row: plum index, Bodoni title, Archivo note; hover shifts the title and turns it plum.",
+      "html": "<a class='ds-service' href='#services'><span class='ds-service-n'>01</span><span class='ds-service-title'>Contract Intelligence</span><span class='ds-service-note'>Parsed, cited, auditable</span></a>",
+      "css": ".ds-service{display:grid;grid-template-columns:3.4rem 1fr auto;column-gap:2rem;align-items:baseline;padding:2.25rem 0;border-bottom:1px solid rgba(25,22,18,.16);text-decoration:none;color:#191612}.ds-service-n{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;font-size:.78rem;font-variant-numeric:lining-nums tabular-nums;color:rgba(25,22,18,.6);transition:color 300ms}.ds-service-title{font-family:'Bodoni Moda',Spectral,Georgia,serif;font-weight:500;font-size:clamp(1.65rem,3.6vw,3rem);line-height:1.02;letter-spacing:-.015em;transition:color 500ms ease,transform 500ms ease}.ds-service-note{font-family:Archivo,ui-sans-serif,sans-serif;font-size:.6875rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(25,22,18,.6)}.ds-service:hover .ds-service-title{color:#6a2153;transform:translateX(6px)}.ds-service:hover .ds-service-n{color:#6a2153}.ds-service:focus-visible{outline:2px solid #6a2153;outline-offset:3px}"
+    },
+    {
+      "name": "Ledger Figure",
+      "kind": "custom",
+      "refersTo": "figure-ledger",
+      "description": "Plum Bodoni tabular figure with an 11px Archivo caps label; the system's money voice.",
+      "html": "<div class='ds-figure-block'><span class='ds-caps'>Detention value on the ledger</span><span class='ds-figure'>$2,180</span></div>",
+      "css": ".ds-figure-block{display:flex;flex-direction:column;gap:1rem;font-family:Spectral,Georgia,serif;color:#191612}.ds-caps{font-family:Archivo,ui-sans-serif,sans-serif;font-size:.6875rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(25,22,18,.6);line-height:1.8;max-width:16ch}.ds-figure{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;font-size:clamp(2.4rem,5vw,4.2rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;color:#6a2153}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Freight Quarterly",
+    "overview": "The editorial home is a freight ledger printed like a fashion quarterly: a warm-paper magazine spread about money that quietly leaks, not a dark SaaS hero. Structure is drawn with hairlines, margins, and running heads; imagery is generated from paper, ink, and one plum line rather than photographed. The page is unhurried and expensive-looking because it withholds — no card grids, no gradients, no second accent, no interface chrome competing with the type.\n\nThe material world is print. Bodoni Moda carries display headings and every figure; Spectral carries all prose; Archivo appears only as tracked capitals in margins and labels. Paper #fbf9f6 is the ground, #f3efe9 the one tonal band, ink #191612 the type. Deep plum #6a2153 is the only chroma, and its rarity is the point. Motion behaves like a printed page being handled: slow light, lines that draw themselves, figures that count while the page holds, a thumbnail that follows the cursor and then retires.",
+    "keyCharacteristics": [
+      "Paper ground, ink type, hairline rules — no dark mode on this surface.",
+      "One accent: deep plum, reserved for figures, one italic phrase per heading, the primary action, route lines, status labels, the wordmark dot, and the services hover.",
+      "Square corners everywhere; circles belong only to diagram stops and ticker separators.",
+      "Bodoni display / Spectral prose / Archivo caps — three voices, no substitutions.",
+      "Generated imagery only: WebGL light-field, SVG route plate, canvas-drawn service thumbnails.",
+      "Every animated moment has a static, readable reduced-motion equivalent.",
+      "Fixture data, sample voices, and preview-only forms are labeled where they appear."
+    ],
+    "rules": [
+      { "name": "The One Plum Rule", "body": "Plum is a figure voice, not a surface voice. It may set numerals and money, one italic phrase inside a display heading, the single primary action, route lines and stops, status labels, the wordmark dot, and the services hover. It never sets body copy, never fills a section, never becomes a second accent, and never appears twice in the same quiet paragraph.", "section": "colors" },
+      { "name": "The Ink-Faint Rule", "body": "Secondary prose is Soft Ink; Faint Ink is only for 11px tracked caps. If a reader needs the words at paragraph length, the tone is ink-soft, not ink-faint.", "section": "colors" },
+      { "name": "The Paper-Only Rule", "body": "This surface is light-only (color-scheme: light). There is no dark editorial theme; browser chrome, selection, caret, and scrollbars are themed from paper, grey, and plum instead.", "section": "colors" },
+      { "name": "The Running-Head Rule", "body": "Each section opens with a hairline rule and two Archivo caps labels: a numbered section name on the left (01 — The practice, 02 — Services, …) and a short qualifier on the right. They are folio lines, not kickers: they label sequence and provenance in the margin, and they never repeat the heading's words.", "section": "typography" },
+      { "name": "The Two-Voice Rule", "body": "Bodoni is display and figures only; Spectral is all prose; Archivo is caps labels and the primary action only. Never set a paragraph in Bodoni or a wordmark in Archivo.", "section": "typography" },
+      { "name": "The Italic Phrase Rule", "body": "A display heading gets exactly one italic plum phrase — \"stopped hour\", \"quietly expire\", \"pilot\". The phrase carries the emotional turn; the rest of the heading stays ink.", "section": "typography" },
+      { "name": "The Margin-First Rule", "body": "Build structure with the column, gutters, running heads, and hairlines. If a new block needs a border, a fill, and a radius to read as a unit, it is the wrong block for this world.", "section": "layout" },
+      { "name": "The Full-Height Band Rule", "body": "Only the pinned ledger gets a full 100svh tonal band. Do not promote ordinary sections into full-screen panels; the hold is a single authored moment.", "section": "layout" },
+      { "name": "The Flat Page Rule", "body": "On paper, no shadow. The only shadow on the page belongs to the manifest card over the WebGL hero. If a new surface needs a drop shadow to separate, use paper-deep and a hairline instead.", "section": "elevation" },
+      { "name": "The Square-Corner Rule", "body": "No rounded cards, pills, or soft input boxes on this surface. If a corner needs softening to work, the layout is carrying too much weight.", "section": "shapes" },
+      { "name": "The Shown-Not-Claimed Rule", "body": "Every synthetic number, quote, or form outcome carries its status at the point of display, in 11px caps or an adjacent italic note. No figure appears without its fixture provenance; no voice appears without the testimonial disclaimer; no form success implies a transmission.", "section": "components" },
+      { "name": "The Human Hand Rule", "body": "Copy and color keep the human gate visible: approval is a person's decision, sending is a separate confirmed step, and the arithmetic is deterministic. Plum status lines say \"Awaiting a human\" or \"nothing sent\"; the model reads and drafts but never computes final money.", "section": "components" }
+    ],
+    "dos": [
+      "Do keep plum inside the One Plum Rule: figures, one italic display phrase per heading, the primary action, route lines, status labels, the wordmark dot, and the services hover.",
+      "Do build structure from the 80rem column, 24px/40px gutters, 1px hairlines, and paper-deep tonal shifts.",
+      "Do set prose in Spectral at 40–58ch (64ch for closing notes) and display in Bodoni at line-height 1.02; use Archivo caps at 0.6875rem / 11px minimum with 0.22em tracking.",
+      "Do use lining-nums tabular-nums for every money, time, and count.",
+      "Do label fixture figures, sample voices, and preview-only forms at the point of display, using the exact labels above.",
+      "Do give every animation a reduced-motion no-op that leaves the content fully readable and visible.",
+      "Do retire the services plate on pointer leave and scroll; clear the frame and set visibility: hidden.",
+      "Do keep the editorial world scoped to /; the (app) screens keep their own incumbent system."
+    ],
+    "donts": [
+      "Don't apply editorial paper, Bodoni/Spectral/Archivo, plum, or Lenis/GSAP motion to dashboard, approvals, documents, brokers, facilities, drivers, admin, auth, or legal screens.",
+      "Don't add a second accent, gradient text, glass decoration, cards-within-cards, or rounded containers; there is no dark editorial theme.",
+      "Don't use plum as a large fill, a body-text color, or a second button color; the primary action is the only plum plate.",
+      "Don't set body copy in Bodoni or prose in Archivo, and don't use Faint Ink below 11px or for paragraphs.",
+      "Don't add hard offset shadows, sparklines, progress rings, or icon-plus-heading cards; depth is paper temperature and hairlines.",
+      "Don't fabricate customer results, testimonials, logos, or pricing; don't imply that anything is sent, auto-approved, or computed by the model.",
+      "Don't run the WebGL plate on coarse pointers or under 768px, and don't let a frame survive after the cursor leaves.",
+      "Don't let motion gate content: no entrance may leave text hidden if scripts fail, and reduced motion must show the final state."
+    ]
+  }
+}

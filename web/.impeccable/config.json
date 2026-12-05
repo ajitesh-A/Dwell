@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-12-05T08:03:26.489Z",
+        "reason": "sanctioned exception (pre-existing): blockquote.clause is the semantic citation convention for quoted contract text, not a decorative side tab; founder-reviewed in the app world"
+      }
+    ]
+  }
+}
