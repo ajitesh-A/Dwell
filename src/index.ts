@@ -22,6 +22,7 @@ export {
   type Actor,
   type ClaimSnapshot,
 } from "./domain/claims/stateMachine.js";
+export { buildClaimDraft, ClaimBuildError, type ClaimDraft } from "./domain/claims/claimBuilder.js";
 
 export {
   extractionOutputSchema,
