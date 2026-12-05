@@ -1,0 +1,19 @@
+{
+  "id": "rc-syn-002",
+  "source": {
+    "broker": "Synthetic Image Broker",
+    "format": "scanned",
+    "multiStop": true,
+    "pageCount": 3,
+    "notes": "SYNTHETIC scanned fixture — exercises a wrong rate and an unextracted appointment requirement."
+  },
+  "hasDetentionClause": true,
+  "fields": {
+    "freeTimeMinutes": 90,
+    "ratePerHourCents": 7000,
+    "clockStartRule": "arrival",
+    "appointmentRequired": true
+  },
+  "labelledBy": "synthetic",
+  "labelledAt": "2026-12-05"
+}

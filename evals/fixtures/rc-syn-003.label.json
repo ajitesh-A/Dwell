@@ -1,0 +1,14 @@
+{
+  "id": "rc-syn-003",
+  "source": {
+    "broker": "Synthetic No-Clause Broker",
+    "format": "digital",
+    "multiStop": false,
+    "pageCount": 1,
+    "notes": "SYNTHETIC fixture with no detention clause — true negatives must stay null."
+  },
+  "hasDetentionClause": false,
+  "fields": {},
+  "labelledBy": "synthetic",
+  "labelledAt": "2026-12-05"
+}

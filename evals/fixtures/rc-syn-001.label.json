@@ -1,0 +1,18 @@
+{
+  "id": "rc-syn-001",
+  "source": {
+    "broker": "Synthetic Broker Co",
+    "format": "digital",
+    "multiStop": false,
+    "pageCount": 2,
+    "notes": "SYNTHETIC fixture for testing the eval harness — not a real rate confirmation."
+  },
+  "hasDetentionClause": true,
+  "fields": {
+    "freeTimeMinutes": 120,
+    "ratePerHourCents": 6000,
+    "clockStartRule": "laterOfAppointmentAndArrival"
+  },
+  "labelledBy": "synthetic",
+  "labelledAt": "2026-12-05"
+}

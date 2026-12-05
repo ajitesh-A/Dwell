@@ -1,0 +1,25 @@
+{
+  "hasDetentionClause": true,
+  "hasDetentionClauseConfidence": "high",
+  "freeTimeMinutes": {
+    "value": 120,
+    "quote": "Two (2) hours free time",
+    "page": 1,
+    "confidence": "high"
+  },
+  "ratePerHourCents": {
+    "value": 6000,
+    "quote": "Detention: $60.00 per hour",
+    "page": 1,
+    "confidence": "high"
+  },
+  "clockStartRule": {
+    "value": "laterOfAppointmentAndArrival",
+    "quote": "from the later of the scheduled appointment or arrival",
+    "page": 1,
+    "confidence": "high"
+  },
+  "modelVersion": "fixture",
+  "promptVersion": "fixture",
+  "overallConfidence": "high"
+}

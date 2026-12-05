@@ -1,0 +1,25 @@
+{
+  "hasDetentionClause": true,
+  "hasDetentionClauseConfidence": "medium",
+  "freeTimeMinutes": {
+    "value": 90,
+    "quote": "1.5 hours free time",
+    "page": 2,
+    "confidence": "high"
+  },
+  "ratePerHourCents": {
+    "value": 6700,
+    "quote": "$67.00 per hour",
+    "page": 2,
+    "confidence": "medium"
+  },
+  "clockStartRule": {
+    "value": "arrival",
+    "quote": "detention begins upon arrival",
+    "page": 2,
+    "confidence": "high"
+  },
+  "modelVersion": "fixture",
+  "promptVersion": "fixture",
+  "overallConfidence": "medium"
+}
