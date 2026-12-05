@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getRateConDocs } from "@/lib/data";
 import { clockStartLabel, formatCents, formatDate, formatMinutes } from "@/lib/format";
 import { Badge, BadgeAccent, BadgeWarning } from "@/components/ui/Badge";
@@ -35,7 +36,9 @@ export default async function DocumentsPage() {
             {docs.map((d) => (
               <tr key={d.id}>
                 <Td className="font-medium">
-                  {d.fileName}
+                  <Link href={`/documents/${d.id}`} className="hover:underline">
+                    {d.fileName}
+                  </Link>
                   <div className="muted text-xs">{d.pageCount} pages</div>
                 </Td>
                 <Td>{d.brokerName}</Td>
@@ -73,7 +76,7 @@ export default async function DocumentsPage() {
                     <ul className="mt-2 space-y-1">
                       {d.issues.map((i) => (
                         <li key={i} className="text-xs" style={{ color: "var(--warning)" }}>
-                          ⚠ {i}
+                          <span aria-hidden="true">⚠</span> {i}
                         </li>
                       ))}
                     </ul>

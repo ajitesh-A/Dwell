@@ -202,7 +202,15 @@ export const FIXTURE_DOCS: RateConDoc[] = [
     format: "digital",
     status: "extracted",
     hasDetentionClause: true,
-    extraction: { freeTimeMinutes: 120, ratePerHourCents: 6000, clockStartRule: "laterOfAppointmentAndArrival" },
+    extraction: {
+      freeTimeMinutes: 120,
+      ratePerHourCents: 6000,
+      clockStartRule: "laterOfAppointmentAndArrival",
+      citation: {
+        quote: "Detention: $60.00 per hour after two (2) hours free time, billed in 15-minute increments.",
+        page: 2,
+      },
+    },
     issues: [],
   },
   {
@@ -214,7 +222,15 @@ export const FIXTURE_DOCS: RateConDoc[] = [
     format: "digital",
     status: "extracted",
     hasDetentionClause: true,
-    extraction: { freeTimeMinutes: 120, ratePerHourCents: 7500, clockStartRule: "arrival" },
+    extraction: {
+      freeTimeMinutes: 120,
+      ratePerHourCents: 7500,
+      clockStartRule: "arrival",
+      citation: {
+        quote: "After 2 hours free time, driver detention is billed at $75.00 per hour.",
+        page: 1,
+      },
+    },
     issues: [],
   },
   {
@@ -226,7 +242,15 @@ export const FIXTURE_DOCS: RateConDoc[] = [
     format: "scanned",
     status: "needs_review",
     hasDetentionClause: true,
-    extraction: { freeTimeMinutes: 120, ratePerHourCents: 6500, clockStartRule: "laterOfAppointmentAndArrival" },
+    extraction: {
+      freeTimeMinutes: 120,
+      ratePerHourCents: 6500,
+      clockStartRule: "laterOfAppointmentAndArrival",
+      citation: {
+        quote: "Driver detention shall be compensated at $65.00 per hour beyond the first two hours.",
+        page: 3,
+      },
+    },
     issues: ["Scanned copy — page 3 clause quote matched with medium confidence; verify rate before approving a claim"],
   },
   {
@@ -274,7 +298,15 @@ export const FIXTURE_DOCS: RateConDoc[] = [
     format: "digital",
     status: "extracted",
     hasDetentionClause: true,
-    extraction: { freeTimeMinutes: 120, ratePerHourCents: 7500, clockStartRule: "laterOfAppointmentAndArrival" },
+    extraction: {
+      freeTimeMinutes: 120,
+      ratePerHourCents: 7500,
+      clockStartRule: "laterOfAppointmentAndArrival",
+      citation: {
+        quote: "After 2 hours free time, driver detention is billed at $75.00 per hour.",
+        page: 1,
+      },
+    },
     issues: [],
   },
   {
@@ -286,7 +318,15 @@ export const FIXTURE_DOCS: RateConDoc[] = [
     format: "digital",
     status: "extracted",
     hasDetentionClause: true,
-    extraction: { freeTimeMinutes: 120, ratePerHourCents: 6000, clockStartRule: "laterOfAppointmentAndArrival" },
+    extraction: {
+      freeTimeMinutes: 120,
+      ratePerHourCents: 6000,
+      clockStartRule: "laterOfAppointmentAndArrival",
+      citation: {
+        quote: "Detention: $60.00 per hour after two (2) hours free time.",
+        page: 2,
+      },
+    },
     issues: [],
   },
 ];

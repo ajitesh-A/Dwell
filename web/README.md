@@ -24,8 +24,12 @@ npm run test     # unit tests (metrics, formatters)
 ## Screens
 
 - `/` — recovery overview: Detected / Claimed / Collected / Capture rate, by broker and facility.
-- `/approvals` — the approval queue: pending claims (approve / reject with required reason), stops needing attention, decided claims.
+- `/approvals` — the approval queue: pending claims (approve / reject with required reason), stops needing attention, decided claims. Tabs are URL state (`?tab=`).
+- `/approvals/[id]` — claim detail: evidence ledger, contract clause, amount math.
 - `/documents` — rate-cons: extraction status, cited terms, no-clause warnings.
+- `/documents/[id]` — document detail: extraction with its quoted clause and page.
+- `/brokers`, `/brokers/[name]` — broker rollups and their claims.
+- `/facilities`, `/facilities/[name]` — facility dwell and its claims.
 - `/settings` — read-only preview of org, brokers, integrations.
 
 All data is fixture data; every page carries a "Dev preview" badge so nobody

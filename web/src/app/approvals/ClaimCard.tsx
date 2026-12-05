@@ -1,0 +1,117 @@
+"use client";
+
+import Link from "next/link";
+import type { ClaimDraft } from "@/lib/types";
+import { formatCents, formatDateTime, formatMinutes } from "@/lib/format";
+import { Badge } from "@/components/ui/Badge";
+
+export function ClaimCard({
+  claim,
+  rejecting,
+  reason,
+  onReason,
+  onApprove,
+  onReject,
+  onConfirmReject,
+  onCancelReject,
+}: {
+  claim: ClaimDraft;
+  rejecting: boolean;
+  reason: string;
+  onReason: (v: string) => void;
+  onApprove: () => void;
+  onReject: () => void;
+  onConfirmReject: () => void;
+  onCancelReject: () => void;
+}) {
+  const rate = `${formatCents(claim.ratePerHourCents)}/hr`;
+  return (
+    <article className="card p-4">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href={`/approvals/${claim.id}`}
+              className="font-semibold hover:underline"
+            >
+              {claim.loadRef}
+            </Link>
+            <Badge>{claim.brokerName}</Badge>
+          </div>
+          <div className="muted mt-0.5 text-sm">{claim.facility}</div>
+        </div>
+        <div className="text-right">
+          <div className="tnum text-xl font-semibold">{formatCents(claim.amountCents)}</div>
+          <div className="muted text-xs">
+            {claim.billableMinutes} billable min · {rate}
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-3 grid gap-1 text-sm sm:grid-cols-2">
+        <div>
+          <span className="muted">Arrived:</span> {formatDateTime(claim.arrivalAt)} (UTC)
+        </div>
+        <div>
+          <span className="muted">Departed:</span> {formatDateTime(claim.departureAt)} (UTC)
+        </div>
+        <div>
+          <span className="muted">Dwell:</span>{" "}
+          {formatMinutes(claim.billableMinutes + claim.freeTimeMinutes)}
+          <span className="muted"> · free time {formatMinutes(claim.freeTimeMinutes)}</span>
+        </div>
+      </div>
+
+      <blockquote className="clause mt-3 px-3 py-2 text-sm">
+        “{claim.clauseQuote}”
+        <span className="muted"> — rate confirmation, p.{claim.clausePage}</span>
+      </blockquote>
+
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {claim.evidenceSources.map((s) => (
+          <Badge key={s}>{s}</Badge>
+        ))}
+      </div>
+
+      {rejecting ? (
+        <div className="mt-4 rounded-lg border p-3" style={{ borderColor: "var(--border)" }}>
+          <label className="text-sm font-medium" htmlFor={`reject-${claim.id}`}>
+            Why are you rejecting this claim?
+          </label>
+          <textarea
+            id={`reject-${claim.id}`}
+            className="input mt-2 min-h-20"
+            placeholder="e.g. Appointment mismatch — check the gate log first."
+            value={reason}
+            onChange={(e) => onReason(e.target.value)}
+            aria-describedby={`reject-hint-${claim.id}`}
+          />
+          <div className="mt-2 flex justify-end gap-2">
+            <button className="btn" onClick={onCancelReject}>
+              Cancel
+            </button>
+            <button
+              className="btn btn-danger"
+              disabled={reason.trim().length < 10}
+              onClick={onConfirmReject}
+            >
+              Confirm Reject
+            </button>
+          </div>
+          <p id={`reject-hint-${claim.id}`} className="muted mt-2 text-xs">
+            A reason is required and is kept with the claim record. Minimum 10 characters.
+          </p>
+        </div>
+      ) : (
+        <div className="mt-4 flex justify-end gap-2">
+          <button className="btn btn-outline-danger" onClick={onReject}>
+            Reject Claim
+          </button>
+          <button className="btn btn-primary" onClick={onApprove}>
+            Approve Claim
+          </button>
+        </div>
+      )}
+    </article>
+  );
+}

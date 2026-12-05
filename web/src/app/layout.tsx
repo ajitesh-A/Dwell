@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
+import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Nav } from "@/components/Nav";
+import { NAV_LINKS } from "@/components/nav-links";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -51,7 +54,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 </div>
                 <span className="badge badge-warning md:hidden">Dev preview</span>
               </div>
-              <Nav />
+              <Suspense fallback={<NavFallback />}>
+                <Nav />
+              </Suspense>
               <div className="mt-auto hidden md:block">
                 <span className="badge badge-warning">Dev preview · fixture data</span>
                 <p className="muted mt-3 text-xs leading-relaxed">
@@ -67,5 +72,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </div>
       </body>
     </html>
+  );
+}
+
+/** Static nav shell streamed before the active-state island resolves. */
+function NavFallback() {
+  return (
+    <nav aria-label="Primary" className="flex gap-1 overflow-x-auto md:flex-col">
+      {NAV_LINKS.map((l) => (
+        <Link
+          key={l.href}
+          href={l.href}
+          className="muted rounded-lg px-3 py-2 text-sm whitespace-nowrap hover:bg-[var(--surface-2)]"
+        >
+          {l.label}
+        </Link>
+      ))}
+    </nav>
   );
 }

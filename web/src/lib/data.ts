@@ -18,6 +18,10 @@ export async function getClaims(): Promise<ClaimDraft[]> {
   return FIXTURE_CLAIMS;
 }
 
+export async function getClaimById(id: string): Promise<ClaimDraft | undefined> {
+  return FIXTURE_CLAIMS.find((c) => c.id === id);
+}
+
 export async function getReviewEvents(): Promise<DetentionEvent[]> {
   return FIXTURE_REVIEW_EVENTS;
 }
@@ -28,4 +32,8 @@ export async function getDashboardData(): Promise<DashboardData> {
 
 export async function getRateConDocs(): Promise<RateConDoc[]> {
   return FIXTURE_DOCS;
+}
+
+export async function getRateConDocById(id: string): Promise<RateConDoc | undefined> {
+  return FIXTURE_DOCS.find((d) => d.id === id);
 }

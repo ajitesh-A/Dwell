@@ -103,6 +103,8 @@ export interface RateConDoc {
     freeTimeMinutes: number | null;
     ratePerHourCents: number | null;
     clockStartRule: string | null;
+    /** The quoted clause and its page — every value must be traceable. */
+    citation: { quote: string; page: number } | null;
   } | null;
   /** Human-readable problems flagged for this document. */
   issues: string[];

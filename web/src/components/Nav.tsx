@@ -2,19 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-const LINKS = [
-  { href: "/", label: "Dashboard" },
-  { href: "/approvals", label: "Approvals" },
-  { href: "/documents", label: "Rate cons" },
-  { href: "/settings", label: "Settings" },
-];
+import { NAV_LINKS } from "./nav-links";
 
 export function Nav() {
   const pathname = usePathname();
   return (
-    <nav className="flex gap-1 overflow-x-auto md:flex-col">
-      {LINKS.map((l) => {
+    <nav aria-label="Primary" className="flex gap-1 overflow-x-auto md:flex-col">
+      {NAV_LINKS.map((l) => {
         const active = l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
         return (
           <Link
