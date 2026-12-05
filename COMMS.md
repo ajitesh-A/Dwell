@@ -31,3 +31,17 @@ welcome @saisrijanc — you're on macOS: clone, then run: sh scripts/setup-agent
 ## 2026-12-04 23:19 — ajitesh-A
 
 sync policy: no background timer. auto-pull runs only while developing — at session open (SessionStart hook) and after every commit. optional live 5-min watcher: setup-agent.sh ... --watch
+
+## 2026-12-05 09:02 — ajitesh-A
+
+@saisrijanc started the build on main (commits 7580aeb, 96e2d70). Landed the credential-free domain core, fully tested (49/49, strict TS clean) so it is real logic, not mocks:
+- detention engine: free time / clock-start / caps / rounding, DST gap+fall-back, missing-evidence review flags, provisional alerts. No LLM.
+- claim lifecycle state machine with role guards (owner/billing approve and send).
+- claim packet builder: engine result + cited clause -> broker-ready draft; refuses weak evidence.
+- AI extraction schema + validation gate: every value must cite quote+page; hasDetentionClause gate; low-confidence -> review.
+- economics value model: reproduces the budget workbook (~$1.9K/mo incremental, 2.39x ROI).
+- Postgres schema + RLS: migrations/001_init.sql, tenant-isolated via is_member(org_id).
+
+Docs: PROJECT_STATUS / DECISIONS / IMPLEMENTATION_PLAN / KNOWN_ISSUES. Note: ELD data cost conflict resolved as a configurable placeholder (~$1/truck/mo) per the workbook reconciliation, not a real conflict.
+
+Next needs accounts: Supabase project + Next.js shell + approval queue, then Anthropic/Resend/Samsara adapters. Want to split UI vs adapters?
