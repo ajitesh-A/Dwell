@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getClaims, getDashboardData, getReviewEvents } from "@/lib/data";
+import { decodeSegment } from "@/lib/segments";
 import { formatCents, formatDateTime, formatMinutes } from "@/lib/format";
 import { BadgeWarning } from "@/components/ui/Badge";
 import { Card, CardHeader } from "@/components/ui/Card";
@@ -8,14 +9,6 @@ import { DataTable, Td, TdNum, Th } from "@/components/ui/DataTable";
 import { KpiTile } from "@/components/ui/KpiTile";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ClaimStatusBadge } from "@/components/StatusBadge";
-
-function decodeSegment(s: string): string {
-  try {
-    return decodeURIComponent(s);
-  } catch {
-    return s;
-  }
-}
 
 export default async function FacilityDetailPage({
   params,

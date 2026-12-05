@@ -32,13 +32,18 @@ another host. Run it against `next start`, not `next dev`.
 
 ## Screens
 
-- `/` — recovery overview: Detected / Claimed / Collected / Capture rate, by broker and facility.
+- `/` — marketing home: product story, how it works, sample pilot figures (animated count-ups).
+- `/dashboard` — recovery overview: Detected / Claimed / Collected / Capture rate, by broker and facility.
 - `/approvals` — the approval queue: pending claims (approve / reject with required reason), stops needing attention, decided claims. Tabs are URL state (`?tab=`).
 - `/approvals/[id]` — claim detail: evidence ledger, contract clause, amount math.
 - `/documents` — rate-cons: extraction status, cited terms, no-clause warnings.
 - `/documents/[id]` — document detail: extraction with its quoted clause and page.
 - `/brokers`, `/brokers/[name]` — broker rollups and their claims.
 - `/facilities`, `/facilities/[name]` — facility dwell and its claims.
+- `/drivers`, `/drivers/[name]` — dwell analytics by driver, with per-driver claim history.
+- `/admin` — org plan, members and roles (read-only skeleton for the accounts system).
+- `/signin`, `/signup` — accounts skeleton; forms validate locally and submit nowhere.
+- `/legal/terms`, `/legal/privacy` — draft templates with placeholders; flagged for counsel review.
 - `/settings` — read-only preview of org, brokers, integrations.
 
 All data is fixture data; every page carries a "Dev preview" badge so nobody

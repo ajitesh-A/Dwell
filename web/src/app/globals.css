@@ -1,45 +1,63 @@
 @import "tailwindcss";
 
+/* Brand raws — the founder's five colors, from which every token derives. */
 :root {
-  --background: #f5f6f8;
+  --brand-teal: #1d3a4d;
+  --brand-plum: #6a2153;
+  --brand-mauve: #b4a7af;
+  --brand-blush: #f5e2de;
+  --brand-gray: #eaeaea;
+}
+
+:root {
+  --background: var(--brand-gray);
   --surface: #ffffff;
-  --surface-2: #eef1f5;
-  --border: #e3e7ee;
-  --foreground: #0f172a;
-  --muted: #64748b;
-  --accent: #2563eb;
-  --accent-soft: #dbeafe;
-  --danger: #dc2626;
-  --danger-soft: #fee2e2;
-  --success: #15803d;
-  --success-soft: #dcfce7;
-  --warning: #b45309;
-  --warning-soft: #fef3c7;
+  --surface-2: var(--brand-blush);
+  --border: color-mix(in oklab, var(--brand-mauve) 42%, #ffffff);
+  --border-strong: var(--brand-mauve);
+  --foreground: var(--brand-teal);
+  --muted: color-mix(in oklab, var(--brand-teal) 45%, var(--brand-mauve));
+  --accent: var(--brand-plum);
+  --accent-fill: var(--brand-plum);
+  /* Chart marks: a plum step lightness-tuned for white surfaces (validated). */
+  --accent-mark: #8a2d6b;
+  --accent-soft: var(--brand-blush);
+  --danger: #b3261e;
+  --danger-soft: color-mix(in oklab, var(--danger) 10%, #ffffff);
+  --success: #1e6b3e;
+  --success-soft: color-mix(in oklab, var(--success) 10%, #ffffff);
+  --warning: #9a5b13;
+  --warning-soft: color-mix(in oklab, var(--warning) 12%, #ffffff);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-space-grotesk);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0b0f17;
-    --surface: #111827;
-    --surface-2: #1a2233;
-    --border: #253046;
-    --foreground: #e5eaf3;
-    --muted: #8b98ad;
-    --accent: #3b82f6;
-    --accent-soft: #1e3a5f;
-    --danger: #ef4444;
-    --danger-soft: #3b1519;
-    --success: #22c55e;
-    --success-soft: #14301f;
-    --warning: #f59e0b;
-    --warning-soft: #33270e;
+    --background: #10202b;
+    --surface: var(--brand-teal);
+    --surface-2: #2a4657;
+    --border: color-mix(in oklab, var(--brand-mauve) 24%, var(--brand-teal));
+    --border-strong: color-mix(in oklab, var(--brand-mauve) 45%, var(--brand-teal));
+    --foreground: var(--brand-gray);
+    --muted: var(--brand-mauve);
+    --accent: #e9a9c7;
+    --accent-fill: #8a2d6b;
+    /* Chart marks: plum step tuned for the #1D3A4D surface (validated). */
+    --accent-mark: #c7689c;
+    --accent-soft: color-mix(in oklab, var(--brand-plum) 35%, var(--brand-teal));
+    --danger: #ef7a72;
+    --danger-soft: color-mix(in oklab, var(--danger) 18%, var(--brand-teal));
+    --success: #5fc98d;
+    --success-soft: color-mix(in oklab, var(--success) 16%, var(--brand-teal));
+    --warning: #e5b35e;
+    --warning-soft: color-mix(in oklab, var(--warning) 16%, var(--brand-teal));
   }
 }
 
@@ -50,7 +68,15 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Display face for headlines and hero numerals. */
+h1,
+h2,
+.font-display {
+  font-family: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+  letter-spacing: -0.01em;
 }
 
 h1,
@@ -117,13 +143,12 @@ button {
   cursor: not-allowed;
 }
 .btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
   color: #ffffff;
 }
 .btn-primary:hover:not([disabled]) {
-  background: var(--accent);
-  filter: brightness(1.1);
+  filter: brightness(1.12);
 }
 .btn-danger {
   background: var(--danger);
@@ -194,9 +219,69 @@ button {
 }
 
 blockquote.clause {
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--accent-mark);
   background: var(--surface-2);
   border-radius: 0 8px 8px 0;
+}
+
+/* ---------- Motion vocabulary (all one-shot or hover-driven; no ambient loops) ---------- */
+
+/* Staggered entrance: pair with an inline animationDelay per element. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  animation: 480ms cubic-bezier(0.2, 0.7, 0.3, 1) both rise;
+}
+.rise-2 { animation-delay: 90ms; }
+.rise-3 { animation-delay: 180ms; }
+.rise-4 { animation-delay: 270ms; }
+.rise-5 { animation-delay: 360ms; }
+
+/* Hover lift for cards that are links/interactive surfaces. */
+.lift {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+.lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px color-mix(in oklab, var(--brand-teal) 18%, transparent);
+  border-color: var(--border-strong);
+}
+
+/* Loading shimmer for Suspense fallbacks. */
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.skeleton {
+  border-radius: 8px;
+  background: linear-gradient(
+    100deg,
+    var(--surface-2) 40%,
+    color-mix(in oklab, var(--brand-mauve) 30%, var(--surface-2)) 50%,
+    var(--surface-2) 60%
+  );
+  background-size: 200% 100%;
+  animation: 1.4s linear infinite shimmer;
+}
+
+/* Animated underline for nav/inline links. */
+.ulink {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 200ms ease;
+}
+.ulink:hover {
+  background-size: 100% 1.5px;
 }
 
 /* View transitions: motion only where it communicates structure. */

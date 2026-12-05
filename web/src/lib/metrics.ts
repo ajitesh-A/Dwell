@@ -33,6 +33,7 @@ export function computeDashboard(
 
   const brokers = new Map<string, { events: number; detectedCents: number; claimedCents: number; collectedCents: number }>();
   const facilities = new Map<string, { events: number; dwellMinutes: number; detectedCents: number }>();
+  const drivers = new Map<string, { events: number; dwellMinutes: number; detectedCents: number }>();
 
   const touchBroker = (name: string) => {
     let b = brokers.get(name);
@@ -44,8 +45,20 @@ export function computeDashboard(
     if (!f) facilities.set(name, (f = { events: 0, dwellMinutes: 0, detectedCents: 0 }));
     return f;
   };
+  const touchDriver = (name: string) => {
+    let d = drivers.get(name);
+    if (!d) drivers.set(name, (d = { events: 0, dwellMinutes: 0, detectedCents: 0 }));
+    return d;
+  };
 
-  const countEvent = (brokerName: string, facility: string, dwellMinutes: number, amountCents: number, billable: boolean) => {
+  const countEvent = (
+    brokerName: string,
+    driverName: string,
+    facility: string,
+    dwellMinutes: number,
+    amountCents: number,
+    billable: boolean,
+  ) => {
     if (!billable) return;
     eventsDetected += 1;
     detectedCents += amountCents;
@@ -56,11 +69,15 @@ export function computeDashboard(
     f.events += 1;
     f.dwellMinutes += dwellMinutes;
     f.detectedCents += amountCents;
+    const d = touchDriver(driverName);
+    d.events += 1;
+    d.dwellMinutes += dwellMinutes;
+    d.detectedCents += amountCents;
   };
 
   for (const c of claims) {
     const billable = c.billableMinutes > 0;
-    countEvent(c.brokerName, c.facility, c.billableMinutes + c.freeTimeMinutes, c.amountCents, billable);
+    countEvent(c.brokerName, c.driverName, c.facility, c.billableMinutes + c.freeTimeMinutes, c.amountCents, billable);
     if (CLAIMED_STATUSES.has(c.status)) claimedCents += c.amountCents;
     if (c.status === "paid") collectedCents += c.amountCents;
     if (c.status === "written_off") writtenOffCents += c.amountCents;
@@ -73,7 +90,7 @@ export function computeDashboard(
 
   for (const e of events) {
     const billable = e.billableMinutes > 0;
-    countEvent(e.brokerName, e.facility, e.dwellMinutes, e.amountCents, billable);
+    countEvent(e.brokerName, e.driverName, e.facility, e.dwellMinutes, e.amountCents, billable);
   }
 
   const byBroker = [...brokers.entries()]
@@ -89,6 +106,16 @@ export function computeDashboard(
     }))
     .sort((a, b) => b.detectedCents - a.detectedCents || a.name.localeCompare(b.name));
 
+  const byDriver = [...drivers.entries()]
+    .map(([name, v]) => ({
+      name,
+      events: v.events,
+      totalDwellMinutes: v.dwellMinutes,
+      avgDwellMinutes: v.events > 0 ? Math.round(v.dwellMinutes / v.events) : 0,
+      detectedCents: v.detectedCents,
+    }))
+    .sort((a, b) => b.detectedCents - a.detectedCents || a.name.localeCompare(b.name));
+
   return {
     periodLabel,
     eventsDetected,
@@ -99,5 +126,6 @@ export function computeDashboard(
     captureRate: claimedCents > 0 ? collectedCents / claimedCents : 0,
     byBroker,
     byFacility,
+    byDriver,
   };
 }

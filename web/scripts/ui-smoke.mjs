@@ -90,7 +90,8 @@ ws.onmessage = (ev) => {
   if (m.id && pending.has(m.id)) {
     const { resolve, reject } = pending.get(m.id);
     pending.delete(m.id);
-    m.error ? reject(new Error(JSON.stringify(m.error))) : resolve(m.result);
+    if (m.error) reject(new Error(JSON.stringify(m.error)));
+    else resolve(m.result);
   }
 };
 const send = (method, params = {}, sessionId) =>
@@ -148,7 +149,8 @@ const clickLink = (label) =>
 
 // ---------- 1. Every route renders ----------
 const ROUTES = [
-  ["/", ["Recovery overview", "Detected by broker", "Facilities with the most dwell", "Review Approvals", "View as table"]],
+  ["/", ["Turn driver dwell into recovered revenue", "Why claims get paid", "How it works"]],
+  ["/dashboard", ["Recovery overview", "Detected by broker", "Facilities with the most dwell", "Review Approvals", "View as table"]],
   ["/approvals", ["Approval queue", "Approve Claim"]],
   ["/approvals?tab=attention", ["Needs attention"]],
   ["/approvals?tab=decided", ["Decided"]],
@@ -160,6 +162,13 @@ const ROUTES = [
   ["/facilities", ["Facilities"]],
   ["/facilities/Sycamore%20DC%20%E2%80%94%20Plainfield%2C%20IN", ["Average dwell", "Claims at this facility"]],
   ["/settings", ["Settings"]],
+  ["/drivers", ["Drivers", "Total dwell by driver", "Driver rollups"]],
+  ["/drivers/Marcus%20Bell", ["Marcus Bell", "Average dwell", "Claims on this driver's loads"]],
+  ["/admin", ["Admin", "Ridgeline Freight LLC", "Members", "Dispatcher"]],
+  ["/signin", ["Sign In", "Password"]],
+  ["/signup", ["Create An Account", "Email", "Password"]],
+  ["/legal/terms", ["Terms Of Service", "Draft template", "Limitation of liability"]],
+  ["/legal/privacy", ["Privacy Policy", "AI processing", "Retention"]],
   ["/does-not-exist", ["Not found", "Back to Dashboard"]],
 ];
 
@@ -222,23 +231,47 @@ const current = await evaluate(
 ok("tab: URL reflects state", tabUrl.includes("tab=attention"), tabUrl);
 ok("tab: aria-current on active tab", current.startsWith("Needs attention"), current);
 
-// ---------- 5. Mobile width: no horizontal overflow ----------
+// ---------- 5. Accounts skeleton: inline validation, submit goes nowhere ----------
+await goto("/signin");
+const fillInput = (id, value) =>
+  evaluate(`(() => {
+    const el = document.getElementById(${JSON.stringify(id)});
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+    setter.call(el, ${JSON.stringify(value)});
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    return true;
+  })()`);
+await fillInput("email", "not-an-email");
+await fillInput("password", "short");
+ok("signin: submit clicked with bad email", await clickButton("Sign In"));
+await sleep(200);
+const authAlert = await evaluate(`document.querySelector('[role="alert"]')?.innerText ?? ""`);
+ok("signin: inline validation", authAlert.includes("valid email"), authAlert);
+ok("signin: form still pending", await evaluate(`!!document.getElementById("email")`));
+await fillInput("email", "dispatcher@ridgeline.example");
+await fillInput("password", "long-enough-password");
+await evaluate(`document.querySelector("form")?.requestSubmit()`);
+await sleep(200);
+const authStatus = await evaluate(`document.querySelector('form [role="status"], main [role="status"]')?.innerText ?? ""`);
+ok("signin: valid submit shows preview notice", authStatus.includes("backend"), authStatus.replace(/\n/g, " | "));
+
+// ---------- 6. Mobile width: no horizontal overflow ----------
 await S("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
-for (const path of ["/", "/approvals", "/approvals/clm-1041", "/documents/doc-903"]) {
+for (const path of ["/", "/dashboard", "/approvals", "/drivers", "/admin", "/signin", "/legal/privacy"]) {
   await goto(path, { settle: 800 });
   const overflow = await evaluate("document.documentElement.scrollWidth - window.innerWidth");
   ok(`mobile 390px ${path}: no horizontal overflow`, overflow <= 1, `overflow ${overflow}px`);
 }
 await goto("/");
-await shot("dashboard-mobile");
+await shot("home-mobile");
 
-// ---------- 6. Dark mode ----------
+// ---------- 7. Dark mode ----------
 await S("Emulation.setDeviceMetricsOverride", { width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false });
 await S("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "dark" }] });
-await goto("/");
+await goto("/dashboard");
 const bg = await evaluate("getComputedStyle(document.body).backgroundColor");
 await shot("dashboard-dark");
-ok("dark mode: body background dark", bg === "rgb(11, 15, 23)", bg);
+ok("dark mode: body background dark", bg === "rgb(16, 32, 43)", bg);
 
 const failed = results.filter((r) => !r.pass);
 console.log(`\n${results.length - failed.length}/${results.length} checks passed`);

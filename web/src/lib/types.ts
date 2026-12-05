@@ -23,6 +23,8 @@ export interface ClaimDraft {
   id: string;
   loadRef: string;
   brokerName: string;
+  /** The driver who sat through the dwell — analytics attribution only. */
+  driverName: string;
   facility: string;
   /** ISO instants. Rendered in UTC everywhere for hydration-safe output. */
   arrivalAt: string;
@@ -45,6 +47,7 @@ export interface DetentionEvent {
   id: string;
   loadRef: string;
   brokerName: string;
+  driverName: string;
   facility: string;
   arrivalAt: string;
   departureAt: string | null;
@@ -75,6 +78,14 @@ export interface FacilityRollup {
   detectedCents: number;
 }
 
+export interface DriverRollup {
+  name: string;
+  events: number;
+  totalDwellMinutes: number;
+  avgDwellMinutes: number;
+  detectedCents: number;
+}
+
 export interface DashboardData {
   periodLabel: string;
   eventsDetected: number;
@@ -86,9 +97,33 @@ export interface DashboardData {
   captureRate: number;
   byBroker: BrokerRollup[];
   byFacility: FacilityRollup[];
+  byDriver: DriverRollup[];
 }
 
 export type DocStatus = "extracted" | "processing" | "needs_review" | "failed";
+
+/* ---------- Accounts (backend owns real auth; these are the UI shapes) ---------- */
+
+export type UserRole = "owner" | "dispatcher" | "viewer";
+export type UserStatus = "active" | "invited" | "disabled";
+
+export interface OrgInfo {
+  name: string;
+  plan: string;
+  /** Fleet size in power units (the 10–100 segment Dwell serves). */
+  powerUnits: number;
+  mcNumber: string;
+}
+
+export interface OrgMember {
+  id: string;
+  name: string;
+  email: string;
+  role: UserRole;
+  status: UserStatus;
+  /** ISO instant, or null for never-active (invited) members. */
+  lastActiveAt: string | null;
+}
 
 export interface RateConDoc {
   id: string;

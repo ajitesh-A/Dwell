@@ -13,7 +13,7 @@ export function KpiTile({
   return (
     <div className="card p-4">
       <div className="muted text-xs font-medium tracking-wide uppercase">{label}</div>
-      <div className="tnum mt-1 text-2xl font-semibold">{value}</div>
+      <div className="font-display tnum mt-1 text-2xl font-semibold">{value}</div>
       {sub ? <div className="muted mt-1 text-xs">{sub}</div> : null}
     </div>
   );

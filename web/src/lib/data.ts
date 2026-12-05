@@ -1,6 +1,19 @@
 import { computeDashboard } from "./metrics";
-import { FIXTURE_CLAIMS, FIXTURE_DOCS, FIXTURE_REVIEW_EVENTS } from "./fixtures";
-import { ClaimDraft, DashboardData, DetentionEvent, RateConDoc } from "./types";
+import {
+  FIXTURE_CLAIMS,
+  FIXTURE_DOCS,
+  FIXTURE_MEMBERS,
+  FIXTURE_ORG,
+  FIXTURE_REVIEW_EVENTS,
+} from "./fixtures";
+import {
+  ClaimDraft,
+  DashboardData,
+  DetentionEvent,
+  OrgInfo,
+  OrgMember,
+  RateConDoc,
+} from "./types";
 
 /**
  * THE data-access seam.
@@ -36,4 +49,12 @@ export async function getRateConDocs(): Promise<RateConDoc[]> {
 
 export async function getRateConDocById(id: string): Promise<RateConDoc | undefined> {
   return FIXTURE_DOCS.find((d) => d.id === id);
+}
+
+export async function getOrgInfo(): Promise<OrgInfo> {
+  return FIXTURE_ORG;
+}
+
+export async function getOrgMembers(): Promise<OrgMember[]> {
+  return FIXTURE_MEMBERS;
 }

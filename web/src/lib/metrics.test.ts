@@ -5,6 +5,7 @@ import { ClaimDraft, DetentionEvent } from "./types";
 const claim = (over: Partial<ClaimDraft> & Pick<ClaimDraft, "id" | "status">): ClaimDraft => ({
   loadRef: `L-${over.id}`,
   brokerName: "Broker A",
+  driverName: "Driver A",
   facility: "Facility X",
   arrivalAt: "2026-11-20T10:00:00Z",
   departureAt: "2026-11-20T14:00:00Z",
@@ -21,6 +22,7 @@ const claim = (over: Partial<ClaimDraft> & Pick<ClaimDraft, "id" | "status">): C
 const event = (over: Partial<DetentionEvent> & Pick<DetentionEvent, "id">): DetentionEvent => ({
   loadRef: `L-${over.id}`,
   brokerName: "Broker A",
+  driverName: "Driver A",
   facility: "Facility X",
   arrivalAt: "2026-11-20T10:00:00Z",
   departureAt: "2026-11-20T14:00:00Z",
@@ -79,6 +81,23 @@ describe("computeDashboard", () => {
       avgDwellMinutes: 240,
     });
     expect(d.byFacility).toHaveLength(2);
+  });
+
+  it("rolls up by driver with average dwell", () => {
+    const d = computeDashboard(
+      [claim({ id: "c1", status: "approved", driverName: "Driver B" })],
+      [
+        event({ id: "e1", driverName: "Driver A" }),
+        event({ id: "e2", driverName: "Driver A", billableMinutes: 0, dwellMinutes: 60 }),
+      ],
+    );
+    expect(d.byDriver.map((x) => x.name)).toEqual(["Driver A", "Driver B"]);
+    expect(d.byDriver[0]).toMatchObject({
+      events: 1,
+      totalDwellMinutes: 240,
+      avgDwellMinutes: 240,
+      detectedCents: 12000,
+    });
   });
 
   it("handles empty input", () => {

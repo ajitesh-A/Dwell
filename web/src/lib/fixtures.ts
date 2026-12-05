@@ -1,4 +1,4 @@
-import { ClaimDraft, DetentionEvent, RateConDoc } from "./types";
+import { ClaimDraft, DetentionEvent, OrgInfo, OrgMember, RateConDoc } from "./types";
 
 /**
  * DEV FIXTURE DATA — not real customer data, not real brokers, not real loads.
@@ -14,6 +14,7 @@ export const FIXTURE_CLAIMS: ClaimDraft[] = [
     id: "clm-1041",
     loadRef: "LOAD-77412",
     brokerName: "TQL",
+    driverName: "Marcus Bell",
     facility: "Sycamore DC — Plainfield, IN",
     arrivalAt: "2026-12-01T14:40:00Z",
     departureAt: "2026-12-01T19:55:00Z",
@@ -30,6 +31,7 @@ export const FIXTURE_CLAIMS: ClaimDraft[] = [
     id: "clm-1042",
     loadRef: "LOAD-77388",
     brokerName: "C.H. Robinson",
+    driverName: "Dana Whitfield",
     facility: "Nordstrom DC — Ontario, CA",
     arrivalAt: "2026-12-02T08:05:00Z",
     departureAt: "2026-12-02T13:35:00Z",
@@ -46,6 +48,7 @@ export const FIXTURE_CLAIMS: ClaimDraft[] = [
     id: "clm-1043",
     loadRef: "LOAD-77361",
     brokerName: "Echo Global Logistics",
+    driverName: "Luis Herrera",
     facility: "Ruiz Foods — Denison, TX",
     arrivalAt: "2026-12-02T16:20:00Z",
     departureAt: "2026-12-02T22:50:00Z",
@@ -62,6 +65,7 @@ export const FIXTURE_CLAIMS: ClaimDraft[] = [
     id: "clm-1036",
     loadRef: "LOAD-77290",
     brokerName: "RXO",
+    driverName: "Priya Natarajan",
     facility: "Lowe's RDC — Statesville, NC",
     arrivalAt: "2026-11-28T12:10:00Z",
     departureAt: "2026-11-28T15:40:00Z",
@@ -78,6 +82,7 @@ export const FIXTURE_CLAIMS: ClaimDraft[] = [
     id: "clm-1030",
     loadRef: "LOAD-77231",
     brokerName: "TQL",
+    driverName: "Marcus Bell",
     facility: "IKEA DC — Perryville, MD",
     arrivalAt: "2026-11-25T09:30:00Z",
     departureAt: "2026-11-25T16:00:00Z",
@@ -94,6 +99,7 @@ export const FIXTURE_CLAIMS: ClaimDraft[] = [
     id: "clm-1022",
     loadRef: "LOAD-77180",
     brokerName: "C.H. Robinson",
+    driverName: "Dana Whitfield",
     facility: "Target DC — Tifton, GA",
     arrivalAt: "2026-11-21T07:45:00Z",
     departureAt: "2026-11-21T12:15:00Z",
@@ -110,6 +116,7 @@ export const FIXTURE_CLAIMS: ClaimDraft[] = [
     id: "clm-1019",
     loadRef: "LOAD-77142",
     brokerName: "Echo Global Logistics",
+    driverName: "Luis Herrera",
     facility: "Walmart DC — Sanger, TX",
     arrivalAt: "2026-11-20T13:00:00Z",
     departureAt: "2026-11-20T20:30:00Z",
@@ -127,6 +134,7 @@ export const FIXTURE_CLAIMS: ClaimDraft[] = [
     id: "clm-1011",
     loadRef: "LOAD-77096",
     brokerName: "TQL",
+    driverName: "Marcus Bell",
     facility: "Amazon Fulfillment — Tracy, CA",
     arrivalAt: "2026-11-18T10:15:00Z",
     departureAt: "2026-11-18T17:45:00Z",
@@ -146,6 +154,7 @@ export const FIXTURE_REVIEW_EVENTS: DetentionEvent[] = [
     id: "evt-2201",
     loadRef: "LOAD-77455",
     brokerName: "TQL",
+    driverName: "Sam Okafor",
     facility: "Sams Club DC — Port Huron, MI",
     arrivalAt: "2026-12-04T11:20:00Z",
     departureAt: null,
@@ -162,6 +171,7 @@ export const FIXTURE_REVIEW_EVENTS: DetentionEvent[] = [
     id: "evt-2202",
     loadRef: "LOAD-77448",
     brokerName: "RXO",
+    driverName: "Tessa Brandt",
     facility: "Home Depot DC — Jarales, NM",
     arrivalAt: "2026-12-04T15:00:00Z",
     departureAt: "2026-12-04T19:30:00Z",
@@ -178,6 +188,7 @@ export const FIXTURE_REVIEW_EVENTS: DetentionEvent[] = [
     id: "evt-2203",
     loadRef: "LOAD-77450",
     brokerName: "C.H. Robinson",
+    driverName: "Priya Natarajan",
     facility: "Kroger DC — Kenosha, WI",
     arrivalAt: "2026-12-04T06:45:00Z",
     departureAt: "2026-12-04T10:20:00Z",
@@ -189,6 +200,56 @@ export const FIXTURE_REVIEW_EVENTS: DetentionEvent[] = [
     status: "needs_review",
     reviewReasons: ["Arrival evidence is low confidence (ELD ping outside geofence)"],
     evidenceSources: ["eld-ping"],
+  },
+];
+
+export const FIXTURE_ORG: OrgInfo = {
+  name: "Ridgeline Freight LLC",
+  plan: "Pilot",
+  powerUnits: 24,
+  mcNumber: "MC-982341",
+};
+
+export const FIXTURE_MEMBERS: OrgMember[] = [
+  {
+    id: "usr-101",
+    name: "Alex Rivera",
+    email: "alex@ridgelinefreight.example",
+    role: "owner",
+    status: "active",
+    lastActiveAt: "2026-12-05T08:12:00Z",
+  },
+  {
+    id: "usr-102",
+    name: "Jordan Pike",
+    email: "jordan@ridgelinefreight.example",
+    role: "dispatcher",
+    status: "active",
+    lastActiveAt: "2026-12-05T07:40:00Z",
+  },
+  {
+    id: "usr-103",
+    name: "Rowan Ellis",
+    email: "rowan@ridgelinefreight.example",
+    role: "dispatcher",
+    status: "active",
+    lastActiveAt: "2026-12-04T21:05:00Z",
+  },
+  {
+    id: "usr-104",
+    name: "Casey Moreau",
+    email: "casey@ridgelinefreight.example",
+    role: "viewer",
+    status: "invited",
+    lastActiveAt: null,
+  },
+  {
+    id: "usr-105",
+    name: "Devin Hall",
+    email: "devin@ridgelinefreight.example",
+    role: "viewer",
+    status: "disabled",
+    lastActiveAt: "2026-11-12T18:30:00Z",
   },
 ];
 
