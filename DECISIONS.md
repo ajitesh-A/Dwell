@@ -47,6 +47,20 @@ Both the workbook Reconciliation and Business Plan §6.3 use a placeholder pendi
 aggregator quotes. It is **not** hardcoded; `computeUnitEconomics` takes it as
 input, and gross margin is recomputed against the current assumption.
 
+### D-09 (2026-12-05, founder) Split: frontend-only here; backend scrapped and rebuilt by co-founder
+The founder directed this workstream to focus 100% on the frontend; the
+co-founder owns the backend and will **scrap and restart it** (message posted to
+COMMS.md). Consequences:
+- The earlier domain core (detention engine, claims, extraction, economics,
+  migrations) is abandoned, not defended. Nothing more is built on it.
+- `evals/` corpus fixtures + READMEs + labelling scripts were committed as
+  founder-approved validation assets; the co-founder was asked to keep them.
+- The frontend lives in `web/` (Next.js + Tailwind) and talks only to
+  **typed DTOs fed by clearly-separated dev fixture data** — no backend calls —
+  so any backend drops in behind one data-access seam.
+- Human control carries over unchanged: the UI never auto-sends anything and
+  every approval is an explicit human action.
+
 ## Conflicts identified & resolved
 - **ELD data cost** (flagged in the source): Reconciliation sheet and Business
   Plan agree on placeholder $1/truck/mo. No hard conflict; documented, not changed.

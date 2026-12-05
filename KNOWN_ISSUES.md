@@ -1,30 +1,28 @@
 # Dwell — Known Issues & Gaps
 
 Tracking open engineering and dependency gaps. Not a defect list — many are
-explicitly gated on external credentials/approval.
+explicitly gated on external credentials/approval. Backend items are now the
+co-founder's workstream (D-09); listed here for visibility, not ownership.
 
-## Code-level
-- **Dwell-event persistence not yet wired**: the engine returns a
-  `DetentionResult`; the adapter that maps it into a `dwell_events` row (matching
-  engine fields → columns) is still to be written in the app layer.
-- **Per-day cap is applied by `applyDailyCap()` at the aggregate level**, not
-  inside single-stop `computeDetention`. The dashboard/claim builder must group
-  stops by facility + facility-local day before applying `capPerDayCents`.
-- **`clockStartRule = "departureFromLineup"`** is not disambiguated from arrival
-  evidence; callers should supply lineup-release evidence or it routes to review.
-- **Ambiguity window detection** relies on Luxon offset deltas over ±3h; correct
-  for the supported US zones + UTC, but untested for unusual zones (e.g. Lord
-  Howe). Restrict `facilities.tz` to `SUPPORTED_TZS` until needed.
+## Frontend (this workstream)
+- **All data is dev fixture data.** Every screen renders from typed DTOs in
+  `web/src/lib/`; nothing calls a backend. Real data arrives when the
+  co-founder's backend satisfies the DTO seam.
+- **Approvals are local-only by design**: approve/reject updates UI state and
+  nothing is ever sent to a broker from the UI. Outbound sending is a backend
+  concern gated on human approval.
+- **Backend-in-root leftovers**: this session's uncommitted backend code
+  (`src/domain/audit`, `src/domain/evals`, `src/evals`, root `package.json` /
+  `src/index.ts` edits) remains in the working tree and will be removed with the
+  backend scrap. `evals/` fixtures + scripts were committed and should be kept.
 
-## Dependency / credential gaps (blockers, not code defects)
-- **Supabase project + env**: RLS migrations written but not applied/tested against
-  a live Postgres. Cross-tenant integration tests need a real instance.
-- **Anthropic key**: extraction adapter is provider-abstracted; no live calls yet.
-- **Resend**: outbound/inbound email + follow-up scheduler not implemented.
-- **Samsara**: partner application + sandbox pending (Business Roadmap Day 1).
-- **Labelled eval corpus**: ≥100 real rate-cons needed per the roadmap; the
-  validation gate (95% critical-field accuracy) can only be proven on real data.
-- **Next.js app shell / UI**: not started (see DECISIONS.md D-01).
+## Backend (co-owner's workstream — visibility only)
+- **Backend scrap + restart** in progress per COMMS.md; earlier domain core
+  exists only in git history (commits ≤ 96e2d70) and uncommitted working tree.
+- Supabase/RLS, Anthropic extraction, Resend, Samsara adapters — all with the
+  backend owner now.
+- **Labelled eval corpus**: ≥100 real rate-cons still needed for Gate G2; the
+  committed `evals/` workflow is the labeling harness.
 
 ## Non-goals carried into MVP (documented, not silently added)
 Automated broker-portal submission, auto-send without approval, TMS replacement,
