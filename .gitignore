@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+.pnpm-store/
+pnpm-lock.yaml
+
+# build output
+dist/
+build/
+*.tsbuildinfo
+
+# env & secrets — NEVER commit
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# testing
+coverage/
+.vitest/
+
+# editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
