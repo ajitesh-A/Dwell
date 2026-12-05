@@ -1,5 +1,6 @@
 "use client";
 
+import { ViewTransition } from "react";
 import Link from "next/link";
 import type { ClaimDraft } from "@/lib/types";
 import { formatCents, formatDateTime, formatMinutes } from "@/lib/format";
@@ -28,18 +29,20 @@ export function ClaimCard({
   return (
     <article className="card p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <Link
-              href={`/approvals/${claim.id}`}
-              className="font-semibold hover:underline"
-            >
-              {claim.loadRef}
-            </Link>
-            <Badge>{claim.brokerName}</Badge>
+        <ViewTransition name={`claim-${claim.id}`} share="text-morph" default="none">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                href={`/approvals/${claim.id}`}
+                className="font-semibold hover:underline"
+              >
+                {claim.loadRef}
+              </Link>
+              <Badge>{claim.brokerName}</Badge>
+            </div>
+            <div className="muted mt-0.5 text-sm">{claim.facility}</div>
           </div>
-          <div className="muted mt-0.5 text-sm">{claim.facility}</div>
-        </div>
+        </ViewTransition>
         <div className="text-right">
           <div className="tnum text-xl font-semibold">{formatCents(claim.amountCents)}</div>
           <div className="muted text-xs">

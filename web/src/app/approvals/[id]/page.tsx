@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getClaimById } from "@/lib/data";
@@ -5,7 +6,6 @@ import { formatCents, formatDateTime, formatMinutes } from "@/lib/format";
 import { Badge } from "@/components/ui/Badge";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { KpiTile } from "@/components/ui/KpiTile";
-import { PageHeader } from "@/components/ui/PageHeader";
 import { ClaimStatusBadge } from "@/components/StatusBadge";
 
 export default async function ClaimDetailPage({
@@ -27,12 +27,20 @@ export default async function ClaimDetailPage({
         ← Back to approvals
       </Link>
 
-      <PageHeader
-        title={claim.loadRef}
-        sub={`${claim.brokerName} · ${claim.facility}`}
-        actions={<ClaimStatusBadge status={claim.status} />}
-      />
+      <header className="flex flex-wrap items-start justify-between gap-2">
+        <ViewTransition name={`claim-${claim.id}`} share="text-morph" default="none">
+          <div className="min-w-0">
+            <h1 className="text-xl font-semibold">{claim.loadRef}</h1>
+            <p className="muted text-sm">
+              {claim.brokerName} · {claim.facility}
+            </p>
+          </div>
+        </ViewTransition>
+        <ClaimStatusBadge status={claim.status} />
+      </header>
 
+      <ViewTransition enter="fade-in" default="none">
+        <div className="space-y-4">
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         <KpiTile label="Claim amount" value={formatCents(claim.amountCents)} />
         <KpiTile
@@ -96,6 +104,8 @@ export default async function ClaimDetailPage({
         Nothing is sent from this screen. In production, an approved claim moves to
         a separate, explicitly confirmed send step.
       </p>
+        </div>
+      </ViewTransition>
     </div>
   );
 }

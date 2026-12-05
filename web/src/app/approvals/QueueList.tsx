@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { ViewTransition, useState } from "react";
 import type { ClaimDraft } from "@/lib/types";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ClaimCard } from "./ClaimCard";
@@ -36,20 +36,21 @@ export function QueueList({ claims }: { claims: ClaimDraft[] }) {
   return (
     <div className="space-y-3">
       {items.map((c) => (
-        <ClaimCard
-          key={c.id}
-          claim={c}
-          rejecting={rejectingId === c.id}
-          reason={rejectingId === c.id ? reason : ""}
-          onReason={setReason}
-          onApprove={() => approve(c.id)}
-          onReject={() => {
-            setRejectingId(c.id);
-            setReason("");
-          }}
-          onConfirmReject={() => confirmReject(c.id)}
-          onCancelReject={() => setRejectingId(null)}
-        />
+        <ViewTransition key={c.id}>
+          <ClaimCard
+            claim={c}
+            rejecting={rejectingId === c.id}
+            reason={rejectingId === c.id ? reason : ""}
+            onReason={setReason}
+            onApprove={() => approve(c.id)}
+            onReject={() => {
+              setRejectingId(c.id);
+              setReason("");
+            }}
+            onConfirmReject={() => confirmReject(c.id)}
+            onCancelReject={() => setRejectingId(null)}
+          />
+        </ViewTransition>
       ))}
     </div>
   );

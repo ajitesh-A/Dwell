@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getRateConDocById } from "@/lib/data";
@@ -5,7 +6,6 @@ import { clockStartLabel, formatCents, formatDateTime, formatMinutes } from "@/l
 import { Badge, BadgeAccent, BadgeWarning } from "@/components/ui/Badge";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { KpiTile } from "@/components/ui/KpiTile";
-import { PageHeader } from "@/components/ui/PageHeader";
 import { DocStatusBadge } from "@/components/StatusBadge";
 
 export default async function DocumentDetailPage({
@@ -25,11 +25,17 @@ export default async function DocumentDetailPage({
         ← Back to rate cons
       </Link>
 
-      <PageHeader
-        title={doc.fileName}
-        sub={`${doc.brokerName} · uploaded ${formatDateTime(doc.uploadedAt)} (UTC)`}
-        actions={<DocStatusBadge status={doc.status} />}
-      />
+      <header className="flex flex-wrap items-start justify-between gap-2">
+        <ViewTransition name={`doc-${doc.id}`} share="text-morph" default="none">
+          <div className="min-w-0">
+            <h1 className="text-xl font-semibold">{doc.fileName}</h1>
+            <p className="muted text-sm">
+              {doc.brokerName} · uploaded {formatDateTime(doc.uploadedAt)} (UTC)
+            </p>
+          </div>
+        </ViewTransition>
+        <DocStatusBadge status={doc.status} />
+      </header>
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <KpiTile label="Pages" value={doc.pageCount} />

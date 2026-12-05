@@ -1,6 +1,9 @@
+import { ViewTransition } from "react";
+
 export default function Loading() {
   return (
-    <div className="space-y-4" aria-busy="true">
+    <ViewTransition exit="fade-out">
+      <div className="space-y-4" aria-busy="true">
       <p className="muted text-sm" aria-live="polite">
         Loading…
       </p>
@@ -11,6 +14,7 @@ export default function Loading() {
         <div className="h-20 rounded-2xl" style={{ background: "var(--surface-2)" }} />
       </div>
       <div className="h-48 rounded-2xl" style={{ background: "var(--surface-2)" }} />
-    </div>
+      </div>
+    </ViewTransition>
   );
 }

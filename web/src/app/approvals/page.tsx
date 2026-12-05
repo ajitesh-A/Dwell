@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 import { getClaims, getReviewEvents } from "@/lib/data";
 import { BadgeWarning } from "@/components/ui/Badge";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -39,9 +39,13 @@ async function ApprovalsContent({ searchParams }: { searchParams: SearchParams }
 
       <ApprovalTabs tab={tab} counts={counts} />
 
-      {tab === "queue" && <QueueList claims={pending} />}
-      {tab === "attention" && <AttentionList events={reviewEvents} />}
-      {tab === "decided" && <DecidedTable claims={decided} />}
+      <ViewTransition key={tab} enter="fade-in" default="none">
+        <div>
+          {tab === "queue" && <QueueList claims={pending} />}
+          {tab === "attention" && <AttentionList events={reviewEvents} />}
+          {tab === "decided" && <DecidedTable claims={decided} />}
+        </div>
+      </ViewTransition>
 
       <p className="muted text-xs">
         Dev preview — actions update local state only. In production, an approved
