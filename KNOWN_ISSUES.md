@@ -15,6 +15,13 @@ co-founder's workstream (D-09); listed here for visibility, not ownership.
   (`src/domain/audit`, `src/domain/evals`, `src/evals`, root `package.json` /
   `src/index.ts` edits) remains in the working tree and will be removed with the
   backend scrap. `evals/` fixtures + scripts were committed and should be kept.
+- **Unknown detail ids answer HTTP 200 with the Not-found UI.** With
+  `cacheComponents` (Partial Prerender) every route streams a prerendered shell
+  before the page body resolves, so the status line is committed as 200 before
+  `notFound()` can run. `instant = false` and `dynamic = "force-dynamic"` do not
+  change this (`dynamic` is rejected outright when `cacheComponents` is on).
+  Users see the correct "Not found" screen and `noindex`; a real 404 status
+  needs the backend/edge layer to validate ids before the app shell streams.
 
 ## Backend (co-owner's workstream — visibility only)
 - **Backend scrap + restart** in progress per COMMS.md; earlier domain core

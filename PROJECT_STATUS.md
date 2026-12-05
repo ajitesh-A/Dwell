@@ -9,10 +9,19 @@ co-founder, who is scrapping and rebuilding it — see DECISIONS.md D-09 and the
 COMMS.md handoff message.
 
 ## What works now
-- 🖥️ **Frontend app (`web/`)** — Next.js + Tailwind shell with dev fixture data:
-  recovery dashboard, approval queue, rate-con inbox, settings. The approval
-  queue is the deepest screen (review → approve/reject with reason), and nothing
-  in it sends anything anywhere — approvals are local, human actions by design.
+- 🖥️ **Frontend app (`web/`)** — Next.js 16 + Tailwind 4, server-first with dev
+  fixture data behind one typed seam (`web/src/lib/data.ts`). Eleven screens:
+  recovery dashboard (KPI tiles, broker bar chart with table view, facility
+  table), deep-linkable approval tabs (queue / needs attention / decided),
+  claim detail with evidence ledger + cited contract clause, rate-con inbox and
+  document detail with cited extraction, broker and facility rollups + detail
+  pages, settings. Approve/reject (reason required to reject) happens
+  optimistically with a 5s undo window; nothing in it sends anything anywhere —
+  approvals are local, human actions by design.
+- 🎛️ **Design foundation** — token-based light/dark theme, component kit
+  (`Badge`, `Card`, `DataTable`, `KpiTile`, `PageHeader`, `EmptyState`,
+  `UndoToast`, `BrokerBarChart`), React 19 view transitions (shared-element
+  morph list → detail, tab fades, list identity) with reduced-motion no-ops.
 - 📦 **Validation assets** — `evals/` corpus fixtures + labelling workflow docs
   committed; the co-founder was asked to keep these when rebuilding the backend.
 - 🗄️ **Backend** — being scrapped and rebuilt by the co-founder (not this
@@ -20,12 +29,12 @@ COMMS.md handoff message.
   only; the working-tree leftovers will be removed with the scrap.
 
 ## What's next (frontend)
-1. Deepen the approval queue (evidence panel, editable amounts, approve/reject
-   flows, keyboard-first review).
-2. Recovery dashboard: Detected / Claimed / Collected / Written-off with broker
-   and facility breakdowns.
-3. Rate-con inbox: document list, extraction status, missing-clause alerts.
-4. Settings: brokers, facilities, integrations placeholders.
+1. Swap the fixture data module for the co-founder's backend once the DTO
+   contract is frozen; nothing else should need to change.
+2. Settings is still a placeholder — real broker/facility/integration editing
+   waits on the backend's write APIs.
+3. Browser QA pass (Safari 18.2 / Firefox 144 view-transition fallbacks,
+   mobile widths) before any pilot demo.
 
 ## How the backend plugs in
 Every screen renders from TypeScript DTOs in `web/src/lib/` fed by fixture data.

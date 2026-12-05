@@ -1,6 +1,6 @@
 "use client";
 
-import { ViewTransition } from "react";
+import { useRef, useState, ViewTransition } from "react";
 import Link from "next/link";
 import type { ClaimDraft } from "@/lib/types";
 import { formatCents, formatDateTime, formatMinutes } from "@/lib/format";
@@ -8,24 +8,45 @@ import { Badge } from "@/components/ui/Badge";
 
 export function ClaimCard({
   claim,
-  rejecting,
-  reason,
-  onReason,
   onApprove,
   onReject,
-  onConfirmReject,
-  onCancelReject,
 }: {
   claim: ClaimDraft;
-  rejecting: boolean;
-  reason: string;
-  onReason: (v: string) => void;
-  onApprove: () => void;
-  onReject: () => void;
-  onConfirmReject: () => void;
-  onCancelReject: () => void;
+  onApprove: (id: string) => void;
+  onReject: (id: string, reason: string) => void;
 }) {
+  const [rejecting, setRejecting] = useState(false);
+  const [reason, setReason] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
   const rate = `${formatCents(claim.ratePerHourCents)}/hr`;
+  const errorId = `reject-error-${claim.id}`;
+  const hintId = `reject-hint-${claim.id}`;
+
+  const openReject = () => {
+    setRejecting(true);
+    setReason("");
+    setError(null);
+  };
+
+  const cancelReject = () => {
+    setRejecting(false);
+    setReason("");
+    setError(null);
+  };
+
+  const confirmReject = () => {
+    if (reason.trim().length < 10) {
+      setError(
+        `Add at least 10 characters explaining the rejection so the next reviewer can act on it.`,
+      );
+      textareaRef.current?.focus();
+      return;
+    }
+    onReject(claim.id, reason.trim());
+  };
+
   return (
     <article className="card p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -82,35 +103,43 @@ export function ClaimCard({
             Why are you rejecting this claim?
           </label>
           <textarea
+            ref={textareaRef}
             id={`reject-${claim.id}`}
+            name={`reject-reason-${claim.id}`}
+            autoComplete="off"
             className="input mt-2 min-h-20"
             placeholder="e.g. Appointment mismatch — check the gate log first."
             value={reason}
-            onChange={(e) => onReason(e.target.value)}
-            aria-describedby={`reject-hint-${claim.id}`}
+            onChange={(e) => {
+              setReason(e.target.value);
+              if (error) setError(null);
+            }}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? `${errorId} ${hintId}` : hintId}
           />
+          {error && (
+            <p id={errorId} role="alert" className="mt-2 text-xs" style={{ color: "var(--danger)" }}>
+              {error}
+            </p>
+          )}
           <div className="mt-2 flex justify-end gap-2">
-            <button className="btn" onClick={onCancelReject}>
+            <button className="btn" onClick={cancelReject}>
               Cancel
             </button>
-            <button
-              className="btn btn-danger"
-              disabled={reason.trim().length < 10}
-              onClick={onConfirmReject}
-            >
+            <button className="btn btn-danger" onClick={confirmReject}>
               Confirm Reject
             </button>
           </div>
-          <p id={`reject-hint-${claim.id}`} className="muted mt-2 text-xs">
+          <p id={hintId} className="muted mt-2 text-xs">
             A reason is required and is kept with the claim record. Minimum 10 characters.
           </p>
         </div>
       ) : (
         <div className="mt-4 flex justify-end gap-2">
-          <button className="btn btn-outline-danger" onClick={onReject}>
+          <button className="btn btn-outline-danger" onClick={openReject}>
             Reject Claim
           </button>
-          <button className="btn btn-primary" onClick={onApprove}>
+          <button className="btn btn-primary" onClick={() => onApprove(claim.id)}>
             Approve Claim
           </button>
         </div>

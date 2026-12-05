@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getDashboardData } from "@/lib/data";
 import { formatCents, formatCentsShort, formatMinutes, formatPercent } from "@/lib/format";
+import { BrokerBarChart } from "@/components/charts/BrokerBarChart";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { DataTable, Td, TdNum, Th } from "@/components/ui/DataTable";
 import { KpiTile } from "@/components/ui/KpiTile";
@@ -8,7 +9,6 @@ import { PageHeader } from "@/components/ui/PageHeader";
 
 export default async function DashboardPage() {
   const d = await getDashboardData();
-  const maxDetected = Math.max(1, ...d.byBroker.map((b) => b.detectedCents));
 
   return (
     <div className="space-y-6">
@@ -41,48 +41,39 @@ export default async function DashboardPage() {
         />
       </section>
 
-      <Card className="overflow-hidden">
-        <CardHeader title="By broker" />
-        <DataTable>
-          <thead>
-            <tr>
-              <Th>Broker</Th>
-              <Th>Events</Th>
-              <Th>Detected</Th>
-              <Th>Claimed</Th>
-              <Th>Collected</Th>
-              <Th className="w-1/4">Share of detected</Th>
-            </tr>
-          </thead>
-          <tbody>
-            {d.byBroker.map((b) => (
-              <tr key={b.name}>
-                <Td className="font-medium">{b.name}</Td>
-                <TdNum>{b.events}</TdNum>
-                <TdNum>{formatCents(b.detectedCents)}</TdNum>
-                <TdNum>{formatCents(b.claimedCents)}</TdNum>
-                <TdNum>{formatCents(b.collectedCents)}</TdNum>
-                <Td>
-                  <div
-                    className="h-2 w-full rounded-full"
-                    style={{ background: "var(--surface-2)" }}
-                  >
-                    <div
-                      className="h-2 rounded-full"
-                      style={{
-                        width: `${Math.round((b.detectedCents / maxDetected) * 100)}%`,
-                        background: "var(--accent)",
-                      }}
-                    />
-                  </div>
-                  <span className="sr-only">
-                    {formatPercent(b.detectedCents / Math.max(1, d.detectedCents))} of detected
-                  </span>
-                </Td>
+      <Card>
+        <CardHeader
+          title="Detected by broker"
+          sub="Detention value found across all events, before claims are filed."
+        />
+        <div className="px-4 pb-3">
+          <BrokerBarChart data={d.byBroker} />
+        </div>
+        <details className="px-4 pb-4">
+          <summary className="muted cursor-pointer text-xs">View as table</summary>
+          <DataTable className="mt-2">
+            <thead>
+              <tr>
+                <Th>Broker</Th>
+                <Th>Events</Th>
+                <Th>Detected</Th>
+                <Th>Claimed</Th>
+                <Th>Collected</Th>
               </tr>
-            ))}
-          </tbody>
-        </DataTable>
+            </thead>
+            <tbody>
+              {d.byBroker.map((b) => (
+                <tr key={b.name}>
+                  <Td className="font-medium">{b.name}</Td>
+                  <TdNum>{b.events}</TdNum>
+                  <TdNum>{formatCents(b.detectedCents)}</TdNum>
+                  <TdNum>{formatCents(b.claimedCents)}</TdNum>
+                  <TdNum>{formatCents(b.collectedCents)}</TdNum>
+                </tr>
+              ))}
+            </tbody>
+          </DataTable>
+        </details>
       </Card>
 
       <Card className="overflow-hidden">
