@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Nav } from "@/components/Nav";
 import "./globals.css";
@@ -19,10 +19,20 @@ export const metadata: Metadata = {
     "Recover driver detention revenue: detect dwell, draft broker-ready claims, approve before anything is sent.",
 };
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f6f8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0f17" },
+  ],
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full">
+        <a href="#main" className="skip-link">
+          Skip to main content
+        </a>
         <div className="flex min-h-dvh flex-col md:flex-row">
           <aside
             className="border-b md:h-dvh md:w-60 md:shrink-0 md:border-r"
@@ -51,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </div>
             </div>
           </aside>
-          <main className="flex-1 px-4 py-6 md:px-8">
+          <main id="main" tabIndex={-1} className="flex-1 px-4 py-6 md:px-8">
             <div className="mx-auto max-w-5xl">{children}</div>
           </main>
         </div>

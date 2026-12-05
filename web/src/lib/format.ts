@@ -1,20 +1,49 @@
 /**
  * Display formatters. All date rendering is pinned to UTC so server and client
  * markup match exactly (no hydration drift) — the UI shows "UTC" where it matters.
+ *
+ * Formatter instances are module-level (created once, reused), per
+ * `server-hoist-static-io`.
  */
 
+const usd = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+});
+
+const usdWhole = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 0,
+});
+
+const percent = new Intl.NumberFormat("en-US", {
+  style: "percent",
+  maximumFractionDigits: 0,
+});
+
+const dateTime = new Intl.DateTimeFormat("en-US", {
+  timeZone: "UTC",
+  month: "short",
+  day: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+});
+
+const dateOnly = new Intl.DateTimeFormat("en-US", {
+  timeZone: "UTC",
+  month: "short",
+  day: "numeric",
+});
+
 export function formatCents(cents: number): string {
-  const abs = Math.abs(cents);
-  const dollars = Math.floor(abs / 100);
-  const rem = abs % 100;
-  const grouped = dollars.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-  return `${cents < 0 ? "-" : ""}$${grouped}.${rem.toString().padStart(2, "0")}`;
+  return usd.format(cents / 100);
 }
 
 export function formatCentsShort(cents: number): string {
-  const dollars = Math.round(Math.abs(cents) / 100);
-  const sign = cents < 0 ? "-" : "";
-  return `${sign}$${dollars.toLocaleString("en-US")}`;
+  return usdWhole.format(cents / 100);
 }
 
 export function formatMinutes(minutes: number): string {
@@ -25,29 +54,16 @@ export function formatMinutes(minutes: number): string {
   return `${h}h ${m}m`;
 }
 
-const dtf = new Intl.DateTimeFormat("en-US", {
-  timeZone: "UTC",
-  month: "short",
-  day: "numeric",
-  hour: "numeric",
-  minute: "2-digit",
-  hour12: true,
-});
-
 export function formatDateTime(iso: string): string {
-  return dtf.format(new Date(iso));
+  return dateTime.format(new Date(iso));
 }
 
 export function formatDate(iso: string): string {
-  return new Intl.DateTimeFormat("en-US", {
-    timeZone: "UTC",
-    month: "short",
-    day: "numeric",
-  }).format(new Date(iso));
+  return dateOnly.format(new Date(iso));
 }
 
 export function formatPercent(fraction: number): string {
-  return `${(fraction * 100).toFixed(0)}%`;
+  return percent.format(fraction);
 }
 
 /** Human phrase for a clock-start rule value coming from extraction. */

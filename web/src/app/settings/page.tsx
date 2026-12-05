@@ -1,4 +1,7 @@
 import { getRateConDocs } from "@/lib/data";
+import { BadgeAccent, BadgeWarning } from "@/components/ui/Badge";
+import { Card } from "@/components/ui/Card";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 const INTEGRATIONS = [
   {
@@ -29,15 +32,13 @@ export default async function SettingsPage() {
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-xl font-semibold">Settings</h1>
-          <p className="muted text-sm">Read-only preview until the backend lands.</p>
-        </div>
-        <span className="badge badge-warning">Dev preview · fixture data</span>
-      </header>
+      <PageHeader
+        title="Settings"
+        sub="Read-only preview until the backend lands."
+        actions={<BadgeWarning>Dev preview · fixture data</BadgeWarning>}
+      />
 
-      <section className="card p-4">
+      <Card className="p-4">
         <h2 className="text-sm font-semibold">Organization</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <label className="block text-sm">
@@ -49,24 +50,22 @@ export default async function SettingsPage() {
             <input className="input mt-1" value="35" disabled />
           </label>
         </div>
-      </section>
+      </Card>
 
-      <section className="card p-4">
+      <Card className="p-4">
         <h2 className="text-sm font-semibold">Brokers on file</h2>
         <div className="mt-3 flex flex-wrap gap-1.5">
           {brokers.map((b) => (
-            <span key={b} className="badge badge-accent">
-              {b}
-            </span>
+            <BadgeAccent key={b}>{b}</BadgeAccent>
           ))}
         </div>
         <p className="muted mt-3 text-xs">
           Broker display names come from rate confirmations. Contact details and
           per-broker claim tone are managed once the backend stores them.
         </p>
-      </section>
+      </Card>
 
-      <section className="card p-4">
+      <Card className="p-4">
         <h2 className="text-sm font-semibold">Integrations</h2>
         <ul className="mt-3 divide-y" style={{ borderColor: "var(--border)" }}>
           {INTEGRATIONS.map((i) => (
@@ -75,11 +74,11 @@ export default async function SettingsPage() {
                 <div className="text-sm font-medium">{i.name}</div>
                 <div className="muted text-xs">{i.detail}</div>
               </div>
-              <span className="badge badge-warning">{i.status}</span>
+              <BadgeWarning>{i.status}</BadgeWarning>
             </li>
           ))}
         </ul>
-      </section>
+      </Card>
     </div>
   );
 }

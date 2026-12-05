@@ -1,12 +1,10 @@
 import { getRateConDocs } from "@/lib/data";
 import { clockStartLabel, formatCents, formatDate, formatMinutes } from "@/lib/format";
-
-const STATUS_BADGE: Record<string, { label: string; cls: string }> = {
-  extracted: { label: "Extracted", cls: "badge-success" },
-  processing: { label: "Processing", cls: "" },
-  needs_review: { label: "Needs review", cls: "badge-warning" },
-  failed: { label: "Failed", cls: "badge-danger" },
-};
+import { Badge, BadgeAccent, BadgeWarning } from "@/components/ui/Badge";
+import { Card } from "@/components/ui/Card";
+import { DataTable, Td, Th } from "@/components/ui/DataTable";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { DocStatusBadge } from "@/components/StatusBadge";
 
 export default async function DocumentsPage() {
   const docs = await getRateConDocs();
@@ -15,89 +13,77 @@ export default async function DocumentsPage() {
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-xl font-semibold">Rate confirmations</h1>
-          <p className="muted text-sm">
-            {docs.length} documents · {withClause} with a detention clause · {flagged} flagged
-            for review
-          </p>
-        </div>
-        <span className="badge badge-warning">Dev preview · fixture data</span>
-      </header>
+      <PageHeader
+        title="Rate confirmations"
+        sub={`${docs.length} documents · ${withClause} with a detention clause · ${flagged} flagged for review`}
+        actions={<BadgeWarning>Dev preview · fixture data</BadgeWarning>}
+      />
 
-      <div className="card overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[760px]">
-            <thead>
-              <tr>
-                <th className="th">Document</th>
-                <th className="th">Broker</th>
-                <th className="th">Uploaded</th>
-                <th className="th">Format</th>
-                <th className="th">Status</th>
-                <th className="th">Extraction</th>
+      <Card className="overflow-hidden">
+        <DataTable minWidth="760px">
+          <thead>
+            <tr>
+              <Th>Document</Th>
+              <Th>Broker</Th>
+              <Th>Uploaded</Th>
+              <Th>Format</Th>
+              <Th>Status</Th>
+              <Th>Extraction</Th>
+            </tr>
+          </thead>
+          <tbody>
+            {docs.map((d) => (
+              <tr key={d.id}>
+                <Td className="font-medium">
+                  {d.fileName}
+                  <div className="muted text-xs">{d.pageCount} pages</div>
+                </Td>
+                <Td>{d.brokerName}</Td>
+                <Td>{formatDate(d.uploadedAt)}</Td>
+                <Td>
+                  {d.format === "scanned" ? (
+                    <BadgeWarning>Scanned</BadgeWarning>
+                  ) : (
+                    <Badge>Digital</Badge>
+                  )}
+                </Td>
+                <Td>
+                  <DocStatusBadge status={d.status} />
+                  {!d.hasDetentionClause && d.status !== "processing" && d.status !== "failed" && (
+                    <div className="mt-1">
+                      <BadgeWarning>No detention clause</BadgeWarning>
+                    </div>
+                  )}
+                </Td>
+                <Td>
+                  {d.extraction ? (
+                    <div className="flex flex-wrap gap-1.5">
+                      <BadgeAccent>Free {formatMinutes(d.extraction.freeTimeMinutes ?? 0)}</BadgeAccent>
+                      <BadgeAccent>
+                        {d.extraction.ratePerHourCents != null
+                          ? `${formatCents(d.extraction.ratePerHourCents)}/hr`
+                          : "Rate —"}
+                      </BadgeAccent>
+                      <Badge>{clockStartLabel(d.extraction.clockStartRule)}</Badge>
+                    </div>
+                  ) : (
+                    <span className="muted text-xs">—</span>
+                  )}
+                  {d.issues.length > 0 && (
+                    <ul className="mt-2 space-y-1">
+                      {d.issues.map((i) => (
+                        <li key={i} className="text-xs" style={{ color: "var(--warning)" }}>
+                          ⚠ {i}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </Td>
               </tr>
-            </thead>
-            <tbody>
-              {docs.map((d) => {
-                const b = STATUS_BADGE[d.status] ?? { label: d.status, cls: "" };
-                return (
-                  <tr key={d.id}>
-                    <td className="td font-medium">
-                      {d.fileName}
-                      <div className="muted text-xs">{d.pageCount} pages</div>
-                    </td>
-                    <td className="td">{d.brokerName}</td>
-                    <td className="td">{formatDate(d.uploadedAt)}</td>
-                    <td className="td">
-                      <span className={`badge ${d.format === "scanned" ? "badge-warning" : ""}`}>
-                        {d.format}
-                      </span>
-                    </td>
-                    <td className="td">
-                      <span className={`badge ${b.cls}`}>{b.label}</span>
-                      {!d.hasDetentionClause && d.status !== "processing" && d.status !== "failed" && (
-                        <div className="mt-1">
-                          <span className="badge badge-warning">No detention clause</span>
-                        </div>
-                      )}
-                    </td>
-                    <td className="td">
-                      {d.extraction ? (
-                        <div className="flex flex-wrap gap-1.5">
-                          <span className="badge badge-accent">
-                            Free {formatMinutes(d.extraction.freeTimeMinutes ?? 0)}
-                          </span>
-                          <span className="badge badge-accent">
-                            {d.extraction.ratePerHourCents != null
-                              ? `${formatCents(d.extraction.ratePerHourCents)}/hr`
-                              : "Rate —"}
-                          </span>
-                          <span className="badge">
-                            {clockStartLabel(d.extraction.clockStartRule)}
-                          </span>
-                        </div>
-                      ) : (
-                        <span className="muted text-xs">—</span>
-                      )}
-                      {d.issues.length > 0 && (
-                        <ul className="mt-2 space-y-1">
-                          {d.issues.map((i) => (
-                            <li key={i} className="text-xs" style={{ color: "var(--warning)" }}>
-                              ⚠ {i}
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </div>
+            ))}
+          </tbody>
+        </DataTable>
+      </Card>
 
       <p className="muted text-xs">
         Every extracted value must cite a quote and page before it can be used on a
