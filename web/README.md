@@ -18,8 +18,17 @@ broker is a separate, confirmed step handled by the backend.
 npm install
 npm run dev      # http://localhost:3000
 npm run build    # production build
+npm run start    # serve the production build
 npm run test     # unit tests (metrics, formatters)
+npm run smoke    # headless-Chrome UI smoke test (build + start must be running)
 ```
+
+`npm run smoke` drives the real app in headless Chrome (via CDP, no Playwright
+dependency): every route must render, approve → undo and reject → confirm must
+work, tabs must update the URL, and no route may overflow horizontally at
+390px. It checks light/dark rendering too. Set `SMOKE_OUT=./screens` to also
+save screenshots, `CHROME_PATH` to point at a browser, or `BASE_URL` to target
+another host. Run it against `next start`, not `next dev`.
 
 ## Screens
 

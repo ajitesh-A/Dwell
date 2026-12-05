@@ -16,6 +16,10 @@ co-founder's workstream (D-09); listed here for visibility, not ownership.
   backend-only eval scripts are gone; the old domain core survives in git
   history (commits ≤ 96e2d70). `evals/` corpus fixtures + docs were kept as
   assets for the co-founder's rebuild.
+- **Tab counts are server-rendered and don't follow local optimistic edits.**
+  Approving a claim removes its card immediately (with undo), but the "Queue 3"
+  chip keeps the server count until the next load. Correct once the backend
+  owns claim state; cosmetic until then.
 - **Unknown detail ids answer HTTP 200 with the Not-found UI.** With
   `cacheComponents` (Partial Prerender) every route streams a prerendered shell
   before the page body resolves, so the status line is committed as 200 before
