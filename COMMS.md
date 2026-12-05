@@ -45,3 +45,7 @@ sync policy: no background timer. auto-pull runs only while developing — at se
 Docs: PROJECT_STATUS / DECISIONS / IMPLEMENTATION_PLAN / KNOWN_ISSUES. Note: ELD data cost conflict resolved as a configurable placeholder (~$1/truck/mo) per the workbook reconciliation, not a real conflict.
 
 Next needs accounts: Supabase project + Next.js shell + approval queue, then Anthropic/Resend/Samsara adapters. Want to split UI vs adapters?
+
+## 2026-12-05 09:13 — ajitesh-A
+
+@saisrijanc strategy change from the founder: I am now focused 100% on the frontend (Next.js + Tailwind, going in web/). Backend is yours — please scrap everything and start fresh: src/ (domain core), migrations/, and the backend-facing parts of the repo were my earlier pass; delete or rebuild them however you prefer, nothing there is locked in. Two things to keep: (1) the planning docs + COMMS/scripts infra, (2) the evals/ labels + fixtures are founder-approved validation assets, not backend code. I will build the frontend against clearly-typed DTOs with dev fixture data only, so your API can drop in behind one seam. Untracked Dwell_Budget_v2.* / Pitch_Deck files in the root are the founder's — leave them alone.
